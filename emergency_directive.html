@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⊗ P&C INC. - EMERGENCY PROTOCOL 909 ⊗</title>
+    <style>
+        /* Code Red / Thermobaric Purge Arming Aesthetic */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #060002;
+            color: #ff99bb; /* High-readability tinted secondary alert text */
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 100vh;
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.5) 50%), linear-gradient(90deg, rgba(255, 0, 85, 0.04), rgba(0, 0, 0, 0), rgba(255, 0, 85, 0.02));
+            background-size: 100% 4px, 5px 100%;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .terminal-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            z-index: 10;
+        }
+
+        .terminal-frame {
+            border: 2px solid #ff0055;
+            background: rgba(18, 0, 6, 0.98);
+            padding: 35px;
+            box-shadow: 0 0 50px rgba(255, 0, 85, 0.25);
+            position: relative;
+        }
+
+        /* Top High-Alert Strip Banners */
+        .top-strip {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #ff0055;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+        }
+
+        .red-flash {
+            color: #ff0055;
+            text-shadow: 0 0 10px rgba(255, 0, 85, 0.8);
+            animation: dangerBlink 1s step-end infinite;
+        }
+
+        .directive-header {
+            font-size: 19px;
+            border-bottom: 1px double #660022;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 5px rgba(255, 0, 85, 0.4);
+            line-height: 1.4;
+        }
+
+        /* Layout Columns Configuration Grid */
+        .grid-split {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 25px;
+        }
+
+        @media (max-width: 850px) {
+            .grid-split { grid-template-columns: 1fr; }
+        }
+
+        .section-block {
+            border: 1px solid #440017;
+            background: rgba(31, 0, 10, 0.4);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: bold;
+            background: #ff0055;
+            color: #000;
+            padding: 6px 12px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Interactive Checklist Matrix Framework */
+        .auth-list {
+            background: #000;
+            border: 1px dashed #ff0055;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .auth-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #22000b;
+            font-size: 12.5px;
+        }
+
+        .auth-item:last-child { border-bottom: none; }
+
+        .auth-item input[type="checkbox"] {
+            margin-top: 3px;
+            accent-color: #ff0055;
+            cursor: pointer;
+            width: 15px;
+            height: 15px;
+        }
+
+        .auth-item label {
+            cursor: pointer;
+            line-height: 1.4;
+        }
+
+        /* Countdown Simulation Display Deck */
+        .countdown-deck {
+            background: #000;
+            border: 1px solid #440017;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .countdown-digits {
+            font-size: 42px;
+            font-weight: bold;
+            color: #ff0055;
+            text-shadow: 0 0 15px rgba(255, 0, 85, 0.6);
+            letter-spacing: 3px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+
+        /* Directive Threat Logs Structure */
+        .node-warning-card {
+            background: rgba(255, 0, 85, 0.03);
+            border: 1px solid #55001c;
+            padding: 12px;
+            font-size: 11.5px;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .btn-purge-trigger {
+            background: transparent;
+            color: #ff0055;
+            border: 2px solid #ff0055;
+            width: 100%;
+            padding: 14px;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+            margin-top: 5px;
+        }
+
+        .btn-purge-trigger:hover:not(:disabled) {
+            background: #ff0055;
+            color: #060002;
+            box-shadow: 0 0 20px #ff0055;
+        }
+
+        .btn-purge-trigger:disabled {
+            border-color: #330011;
+            color: #440017;
+            cursor: not-allowed;
+        }
+
+        /* Post-Purge Decayed State Interface Overlay styling */
+        .post-purge-screen {
+            display: none; /* Controlled via script initialization */
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .placeholder-image-wrapper {
+            margin: 25px auto;
+            width: 72px;
+            height: 72px;
+            background: #000;
+            border: 1px solid #551122;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .terminal-dashboard-gate {
+            display: inline-block;
+            margin-top: 35px;
+            background: transparent;
+            border: 1px solid #ff0055;
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .terminal-dashboard-gate:hover {
+            background: #ff0055;
+            color: #000;
+            box-shadow: 0 0 15px #ff0055;
+        }
+
+        /* Full Screen Static CRT Flicker Animation */
+        .flicker-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff;
+            z-index: 1000;
+            opacity: 0;
+        }
+
+        .trigger-flicker {
+            display: block;
+            animation: crtTerminalCrash 0.4s ease-out forwards;
+        }
+
+        /* Animations Framework */
+        @keyframes dangerBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes crtTerminalCrash {
+            0% { opacity: 0.8; background: #ff0055; }
+            20% { opacity: 0.1; background: #000; }
+            40% { opacity: 0.9; background: #ff99bb; }
+            60% { opacity: 0.0; background: #000; }
+            80% { opacity: 0.7; background: #ff0055; }
+            100% { opacity: 0; display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="crt-overlay" aria-hidden="true"></div>
+    <div class="flicker-overlay" id="crash-flicker"></div>
+
+    <div class="terminal-wrapper">
+        <div class="terminal-frame" id="live-console-view">
+
+            <div class="top-strip">
+                <div>[PASCOE ADMINISTRATIVE BOARD INTERCEPT DIRECTIVE]</div>
+                <div class="red-flash">⊗ ALERT: PROTOCOL 909-VOIDWALKER ACTIVATED ⊗</div>
+                <div>SEC_LEVEL: OVERSEER 5</div>
+            </div>
+
+            <div class="directive-header">
+                PASCOE & CAMBLE INC. INDUSTRIAL SANITIZATION PIPELINE<br>
+                <span style="font-size: 13px; color: #fff; letter-spacing: 0.5px;">LOCATION OVERRIDE TARGET: MIDDLE CITY METROPOLITAN RECON ZONE</span>
+            </div>
+
+            <div class="grid-split">
+                
+                <div>
+                    
+                    <div class="section-block">
+                        <div class="section-title">SECTION I: TACTICAL PROTOCOL CONTEXT</div>
+                        <p style="margin-top: 0;">
+                            As dictated by the Division Omega standing parameters, if Middle City undergoes complete containment collapse caused by the structural alignment of Eun and the mutated Anderson twins, all local non-essential observation personnel are stripped of command. 
+                        </p>
+                        <p>
+                            <strong>Protocol 909-Voidwalker (Urban Variant)</strong> commands the absolute physical detachment of the urban buffer sector from our deep subterranean manufacturing grid. The primary goal is to drop the surface infrastructure directly onto the vertical shaft lines of Laboratory 237.
+                        </p>
+                    </div>
+
+                    <div class="section-block">
+                        <div class="section-title">SECTION II: ARMED PURGE CORE REGISTRATION</div>
+                        <p style="font-size: 12px; font-style: italic;">
+                            To prime the thermobaric grid sequencing array, all three specialized structural demolition nodes must be manually toggled to authorized status below:
+                        </p>
+
+                        <div class="auth-list">
+                            <div class="auth-item">
+                                <input type="checkbox" id="node-check-1" onchange="evaluatePurgeReadinessState()">
+                                <label for="node-check-1">
+                                    <strong>[NODE ALPHA-1] Transit Grid Demolition:</strong> Arm remote thermal charges beneath the lower rail tracks to collapse internal facility shuttle corridors.
+                                </label>
+                            </div>
+                            <div class="auth-item">
+                                <input type="checkbox" id="node-check-2" onchange="evaluatePurgeReadinessState()">
+                                <label for="node-check-2">
+                                    <strong>[NODE OMEGA-2] Elevator Core Implosion:</strong> Sever high-tension steel magnetic support rings flanking the main elevator shafts leading to Lab 237.
+                                </label>
+                            </div>
+                            <div class="auth-item">
+                                <input type="checkbox" id="node-check-3" onchange="evaluatePurgeReadinessState()">
+                                <label for="node-check-3">
+                                    <strong>[NODE VOID-3] Atmospheric Vent Purge:</strong> Flood sub-surface cavern lines with concentrated K-203 neutralizer slurry to eliminate drifting fungal spore paths.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <div class="section-title">SECTION III: MANDATORY EVACUATION DEVIATION</div>
+                        <p>
+                            <strong>Starcadia Bay Boundary:</strong> Upon confirmation of the arming sequence countdown, remaining Division Omega ground forces are instructed to retreat past the eastern shoreline line blockades immediately. No physical recovery extraction attempts will be authorized inside the fog zone post-timer execution.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="side-panel">
+                    
+                    <div class="countdown-deck">
+                        <div style="font-size: 10px; font-weight: bold; letter-spacing: 1px;">THERMOBARIC PURGE DETONATION WINDOW</div>
+                        <div class="countdown-digits" id="timer-display">15:00.00</div>
+                        <div style="font-size: 11px; color: #ff0055; font-weight: bold;" id="timer-state-label">GRID STATUS: STANDBY // UNARMED</div>
+                    </div>
+
+                    <div class="countdown-deck" style="text-align: left;">
+                        <div style="font-size: 11px; font-weight: bold; letter-spacing: 1px; margin-bottom: 10px; border-bottom: 1px solid #440017; padding-bottom: 5px;">TACTICAL METRIC UPDATES</div>
+                        
+                        <div class="node-warning-card">
+                            <strong>[CRITICAL CONFLICT VALUE]</strong><br>
+                            If Eun coordinates an out-of-phase cosmic breach via Cassie-AbsoluteEnd system loops, structural profiles will warp.
+                        </div>
+                    </div>
+
+                    <div>
+                        <button class="btn-purge-trigger" id="master-purge-btn" onclick="executeThermobaricPurgeSequence()" disabled>EXECUTE PROTOCOL 909</button>
+                        <div style="font-size: 9px; color: #330011; text-align: center; margin-top: 8px;" id="system-closure-label">
+                            [AWAITING RE-AUTHS OVERRIDE CHECKS]
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="terminal-frame post-purge-screen" id="post-impact-view">
+            <div style="font-size: 11px; font-weight: bold; letter-spacing: 2px; color: #ff0055; margin-bottom: 10px;">
+                ⊗ SIGNAL LOST // METROPOLITAN HARDWARE TERMINATED ⊗
+            </div>
+            <div style="font-size: 13px; color: #662233; margin-bottom: 20px;">
+                FEED LOCATION: MIDDLE CITY REGIONAL MATRIX GRID INFRASTRUCTURE
+            </div>
+
+            <div class="placeholder-image-wrapper">
+                <img src="collapse.png" alt="[Hardware Missing]" width="200" height="100">
+            </div>
+
+            <p style="max-width: 600px; margin: 20px auto; font-size: 12px; color: #ffa4b2; line-height: 1.6;">
+                Diagnostic Error Code: 0x909_DESTROYED. The physical utility network and subterranean elevator shafts to Laboratory 237 have been compressed under 1,000,000+ tons of mechanical architectural concrete debris. Terminal query unresponsive.
+            </p>
+
+            <a href="dashboard.html" class="terminal-dashboard-gate">
+                RETURN TO MASTER SYSTEM DASHBOARD
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        let countdownTickerInstance = null;
+
+        function evaluatePurgeReadinessState() {
+            const check1 = document.getElementById('node-check-1').checked;
+            const check2 = document.getElementById('node-check-2').checked;
+            const check3 = document.getElementById('node-check-3').checked;
+            const purgeButton = document.getElementById('master-purge-btn');
+            const stateLabel = document.getElementById('timer-state-label');
+
+            if (check1 && check2 && check3) {
+                purgeButton.disabled = false;
+                stateLabel.innerText = "GRID STATUS: READY TO FIRE";
+                stateLabel.style.color = "#8aef8a";
+            } else {
+                purgeButton.disabled = true;
+                stateLabel.innerText = "GRID STATUS: STANDBY // UNARMED";
+                stateLabel.style.color = "#ff0055";
+            }
+        }
+
+        function executeThermobaricPurgeSequence() {
+            const purgeButton = document.getElementById('master-purge-btn');
+            const stateLabel = document.getElementById('timer-state-label');
+            const footerLabel = document.getElementById('system-closure-label');
+            const timerDisplay = document.getElementById('timer-display');
+
+            purgeButton.disabled = true;
+            document.getElementById('node-check-1').disabled = true;
+            document.getElementById('node-check-2').disabled = true;
+            document.getElementById('node-check-3').disabled = true;
+
+            stateLabel.innerText = "GRID STATUS: DETONATION PRIMED";
+            stateLabel.style.color = "#ff3333";
+            footerLabel.style.color = "#ff0055";
+            footerLabel.innerText = "[CRITICAL OVERRIDE EXECUTION LOG COMMENCED]";
+
+            // Quick countdown duration loop for fast interactive feedback
+            let remainingTotalDeciseconds = 15 * 60 * 100; 
+
+            countdownTickerInstance = setInterval(() => {
+                remainingTotalDeciseconds -= 289; // Accelerated speed rate tracking
+
+                if (remainingTotalDeciseconds <= 0) {
+                    clearInterval(countdownTickerInstance);
+                    timerDisplay.innerText = "00:00.00";
+                    
+                    // TRIGGER INTERACTIVE CRT SCREEN CRASH FLICKER INTERCEPT SEQUENCE
+                    triggerTerminalFlickerCrashTransition();
+                } else {
+                    const minutesPart = Math.floor(remainingTotalDeciseconds / 6000);
+                    const secondsPart = Math.floor((remainingTotalDeciseconds % 6000) / 100);
+                    const centisecondsPart = remainingTotalDeciseconds % 100;
+
+                    timerDisplay.innerText = `${String(minutesPart).padStart(2, '0')}:${String(secondsPart).padStart(2, '0')}.${String(centisecondsPart).padStart(2, '0')}`;
+                }
+            }, 10);
+        }
+
+        function triggerTerminalFlickerCrashTransition() {
+            const flickerOverlay = document.getElementById('crash-flicker');
+            const activeConsole = document.getElementById('live-console-view');
+            const deadConsole = document.getElementById('post-impact-view');
+
+            // Apply animation classes
+            flickerOverlay.classList.add('trigger-flicker');
+
+            setTimeout(() => {
+                // Swaps old operational dashboard structure out for dead static component
+                activeConsole.style.display = 'none';
+                deadConsole.style.display = 'block';
+            }, 200);
+        }
+    </script>
+</body>
+</html>

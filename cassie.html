@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P&C Inc. - Cassie AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .cassie-panel {
+            margin-top: 24px;
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid rgba(249, 215, 87, 0.2);
+            border-radius: 16px;
+            padding: 24px;
+        }
+        .cassie-chat {
+            min-height: 260px;
+            max-height: 520px;
+            overflow-y: auto;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.75;
+            color: #f7d750;
+            border: 1px solid rgba(249, 215, 87, 0.15);
+        }
+        .cassie-input-wrap {
+            margin-top: 18px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .cassie-input {
+            flex: 1;
+            padding: 14px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(249, 215, 87, 0.3);
+            background: rgba(0, 0, 0, 0.75);
+            color: #f7d750;
+            font-size: 1rem;
+            font-family: 'Courier New', monospace;
+        }
+        .cassie-input:focus {
+            outline: none;
+            box-shadow: 0 0 12px rgba(247, 215, 80, 0.25);
+        }
+        .cassie-response {
+            margin-bottom: 12px;
+        }
+        .cassie-response .speaker {
+            display: block;
+            font-size: 0.8rem;
+            color: rgba(247, 215, 80, 0.85);
+            margin-bottom: 6px;
+        }
+        .cassie-response .text {
+            color: #f2e69c;
+        }
+        .cassie-submit {
+            min-width: 100px;
+        }
+    </style>
+</head>
+<body class="folder-page">
+    <div class="background-animation"></div>
+    <div class="vhs-overlay" aria-hidden="true"></div>
+    <div class="vhs-grain" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="login-box">
+            <div class="logo-section">
+                <img src="Logo.png" alt="Pascoe & Camble Inc logo" class="site-logo">
+                <h1>CASSIE AI</h1>
+                <p class="subtitle">[INTERACTIVE ASSISTANT NODE]</p>
+                <p class="warning">[CLASSIFIED CONVERSATION CHANNEL]</p>
+            </div>
+
+            <div class="cassie-panel">
+                <div id="cassieChat" class="cassie-chat">
+                    <div class="cassie-response">
+                        <span class="speaker">Cassie:</span>
+                        <span class="text">System ready. Enter your query to begin the conversation.</span>
+                    </div>
+                </div>
+
+                <form id="cassieForm" class="cassie-input-wrap">
+                    <input id="cassieInput" class="cassie-input" type="text" placeholder="Ask Cassie..." autocomplete="off">
+                    <button type="submit" class="radio-btn cassie-submit">Send</button>
+                </form>
+            </div>
+
+            <div class="links-section" style="margin-top: 30px; justify-content: flex-start;">
+                <a href="dashboard.html" class="link-item">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chat = document.getElementById('cassieChat');
+            const form = document.getElementById('cassieForm');
+            const input = document.getElementById('cassieInput');
+
+            const replies = {
+                hello: 'Hello. I am Cassie. How can I assist your classified inquiry today?',
+                status: 'All systems nominal. Surveillance array and archive access are operational.',
+                help: 'Ask about secure files, access logs, or the status of the Camble network.',
+                default: 'Cassie cannot interpret that command directly. Please rephrase with a more specific request.'
+            };
+
+            function addMessage(speaker, text) {
+                const entry = document.createElement('div');
+                entry.className = 'cassie-response';
+                entry.innerHTML = '<span class="speaker">' + speaker + ':</span><span class="text">' + text + '</span>';
+                chat.appendChild(entry);
+                chat.scrollTop = chat.scrollHeight;
+            }
+
+            function getReply(message) {
+                const normalized = message.trim().toLowerCase();
+                if (normalized.includes('hello') || normalized.includes('hi')) return replies.hello;
+                if (normalized.includes('status')) return replies.status;
+                if (normalized.includes('help')) return replies.help;
+                return replies.default;
+            }
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                const value = input.value.trim();
+                if (!value) return;
+                addMessage('User', value);
+                input.value = '';
+                setTimeout(() => addMessage('Cassie', getReply(value)), 350);
+            });
+        });
+    </script>
+</body>
+</html>

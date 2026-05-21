@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⊗ P&C INC. - SECURE DATA ARCHIVE ⊗</title>
+    <style>
+        /* Biohazard Crimson Terminal Architecture */
+        body {
+            background-color: #0d0103;
+            color: #ff99aa; /* High-readability tinted secondary text */
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.5) 50%), linear-gradient(90deg, rgba(255, 0, 50, 0.04), rgba(0, 0, 0, 0), rgba(255, 0, 0, 0.03));
+            background-size: 100% 4px, 6px 100%;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .dossier-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            z-index: 10;
+            margin: 20px auto;
+        }
+
+        .terminal-frame {
+            border: 2px solid #990022;
+            background: rgba(18, 2, 6, 0.97);
+            padding: 35px;
+            box-shadow: 0 0 35px rgba(255, 0, 51, 0.15);
+            position: relative;
+        }
+
+        /* Top Security Headers */
+        .top-strip {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #990022;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+        }
+
+        .hazard-pulse {
+            color: #ff0033;
+            text-shadow: 0 0 8px rgba(255, 0, 51, 0.6);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* Core Database Content Layout */
+        .grid-two-col {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 25px;
+        }
+
+        @media (max-width: 800px) {
+            .grid-two-col { grid-template-columns: 1fr; }
+        }
+
+        h1, h2, h3 {
+            color: #ff0033;
+            margin-top: 0;
+            letter-spacing: 1px;
+        }
+
+        .dossier-header {
+            font-size: 20px;
+            border-bottom: 1px double #550011;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px rgba(255, 0, 51, 0.3);
+        }
+
+        .section-block {
+            border: 1px solid #440510;
+            background: rgba(30, 3, 8, 0.4);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            background: #440011;
+            color: #ff3355;
+            padding: 5px 10px;
+            margin-bottom: 15px;
+            border-left: 3px solid #ff0033;
+            text-transform: uppercase;
+        }
+
+        /* Cellular Data Block Component */
+        .data-block {
+            background: #000;
+            border: 1px dashed #ff0033;
+            padding: 15px;
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 15px 0;
+        }
+
+        .data-line {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #1f0409;
+            padding: 4px 0;
+        }
+
+        .data-line span:last-child {
+            color: #ff4466;
+            font-weight: bold;
+        }
+
+        /* Interactive Timeline Stages Layout */
+        .stage-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stage-tab {
+            background: #150205;
+            border: 1px solid #550011;
+            padding: 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .stage-tab:hover {
+            border-color: #ff0033;
+            background: #25040a;
+        }
+
+        .stage-tab.active-stage {
+            border-color: #ff0033;
+            background: #440011;
+            box-shadow: 0 0 10px rgba(255, 0, 51, 0.2);
+        }
+
+        .stage-tab h4 {
+            margin: 0 0 5px 0;
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .stage-body {
+            font-size: 12px;
+            color: #ffaabb;
+            display: none;
+            padding-top: 5px;
+            border-top: 1px dashed #66001a;
+            line-height: 1.5;
+        }
+
+        /* Lore Intercept Blockquotes */
+        blockquote {
+            border-left: 2px solid #ff0033;
+            margin: 15px 0;
+            padding-left: 15px;
+            font-style: italic;
+            color: #ffccd4;
+            font-size: 12.5px;
+        }
+
+        /* Bio-Analysis Side Panel Dashboard */
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .biomass-monitor {
+            background: #000;
+            border: 1px solid #ff0033;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .fluid-pulse-indicator {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ff0033 0%, #3a000a 70%);
+            margin: 15px auto;
+            box-shadow: 0 0 15px #ff0033;
+            animation: fluidBreathe 2s ease-in-out infinite;
+        }
+
+        /* Tactical Parameter Matrix Component */
+        .tactical-node {
+            background: rgba(255, 0, 51, 0.05);
+            border: 1px solid #ff0033;
+            padding: 12px;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .warn-text {
+            color: #ff3333;
+            font-weight: bold;
+            animation: textFlicker 2s infinite;
+        }
+
+        /* Bottom Control Button Injection */
+        .terminal-action-btn {
+            background: transparent;
+            color: #ff0033;
+            border: 1px solid #ff0033;
+            width: 100%;
+            padding: 12px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .terminal-action-btn:hover {
+            background: #ff0033;
+            color: #0d0103;
+            box-shadow: 0 0 15px #ff0033;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        @keyframes fluidBreathe {
+            0%, 100% { transform: scale(0.9); opacity: 0.8; box-shadow: 0 0 10px #aa0022; }
+            50% { transform: scale(1.05); opacity: 1; box-shadow: 0 0 25px #ff0033; }
+        }
+
+        @keyframes textFlicker {
+            0%, 100% { opacity: 1; }
+            23% { opacity: 1; }
+            25% { opacity: 0.6; }
+            26% { opacity: 1; }
+            70% { opacity: 1; }
+            71% { opacity: 0.2; }
+            72% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <div class="dossier-wrapper">
+        <div class="terminal-frame">
+
+            <div class="top-strip">
+                <div>DATABASE VECTOR: PC_OMEGA_RECOVERY</div>
+                <div class="hazard-pulse">⊗ CODE CRISIS // EXTENSIVE BIOLOGICAL HAZARD ⊗</div>
+                <div>LEVEL 5 CLEARANCE REQUIRED</div>
+            </div>
+
+            <div class="dossier-header">
+                P&C Inc. Secure Central Database // Division Omega <br>
+                <span style="font-size: 13px; color: #fff;">SUBJECT: THE R.E.D. VIRUS (HOST-MASS CONVERSION AND RECONSTRUCTIVE VECTOR)</span>
+            </div>
+
+            <div class="grid-two-col">
+                
+                <div>
+                    
+                    <div class="section-block">
+                        <div class="section-title">Section I: Viral Taxonomy & Cellular Mechanics</div>
+                        <p style="margin-top:0;">
+                            The R.E.D. Virus (Resilient Extraordinary Degenerate Strain) is an aggressive, non-terrestrial biological fluid-pathogen excavated from the deep, sub-surface cavern channels of Laboratory 237. Initially categorized by Dr. Lawrence as a highly adaptive coagulant, it has since been reclassified by Division Omega as a sentient host-mass converter.
+                        </p>
+                        <p>
+                            Unlike earthly viruses that hijack cellular replication to self-reproduce, the R.E.D. strain completely overwrites the structural framework of the host organism, turning organic matter into its own synthetic, architectural capital.
+                        </p>
+
+                        <div class="data-block">
+                            <div style="font-weight:bold; color:#ff0033; margin-bottom:8px;">[CELLULAR ANALYSIS DATA BLOCK]</div>
+                            <div class="data-line"><span>Infection Vector:</span><span>Dermal lacerations / Mucosal / Systemic fluid</span></div>
+                            <div class="data-line"><span>Target Systems:</span><span>Central Nervous System (CNS) / Circulatory / Muscle</span></div>
+                            <div class="data-line"><span>Rate of Conversion:</span><span>Subjective // Human baseline: 12 - 18 Mins</span></div>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <div class="section-title">Section II: The Stages of Host Conversion</div>
+                        <p style="font-size:12px; font-style:italic;">Select an absolute chronological progression threshold to monitor host anatomical adaptation loops:</p>
+                        
+                        <div class="stage-container">
+                            <div class="stage-tab" id="tab-s1" onclick="toggleStageDrawer('s1')">
+                                <h4>[STAGE 1] Systemic Coagulation (0 – 3 Minutes) [+]</h4>
+                                <div class="stage-body" id="body-s1">
+                                    Upon entry into the bloodstream, the virus causes immediate, localized hyper-coagulation. The blood visibly darkens and thickens into a dense, gelatinous fluid. External skin tissue surrounding the infection point hardens, becoming remarkably resilient to physical trauma. The subject's heart rate drops significantly as the fluid requires immense mechanical force to pump through the arterial walls.
+                                </div>
+                            </div>
+
+                            <div class="stage-tab" id="tab-s2" onclick="toggleStageDrawer('s2')">
+                                <h4>[STAGE 2] Biomass Consolidation & Distortion (3 – 10 Minutes) [+]</h4>
+                                <div class="stage-body" id="body-s2">
+                                    The thicker, dark crimson fluid forms structural "blood clots" that begin to expand aggressively beneath the skin. These mass-clots do not starve the surrounding tissue of oxygen; instead, they integrate with the skeletal muscle. The host experiences excruciating metabolic acceleration, during which limb extensions, rapid bone fractures, and the spontaneous generation of auxiliary muscle groupings occur.
+                                </div>
+                            </div>
+
+                            <div class="stage-tab" id="tab-s3" onclick="toggleStageDrawer('s3')">
+                                <h4>[STAGE 3] Sentient Assimilation (10+ Minutes) [+]</h4>
+                                <div class="stage-body" id="body-s3">
+                                    The host's brainwaves are completely overridden. The subconscious barrier collapses entirely as the neural pathways are linked to the fluid's collective instinct. The host ceases to exhibit baseline human pain or autonomy, functioning purely as a highly aggressive, predatory extension of the sub-surface biomass reservoir.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <div class="section-title">Section III: Unique Interactions & Mutation Resistance</div>
+                        
+                        <p><strong>1. The Voidwalker Repulsion Vector</strong><br>
+                        Testing on Voidwalker subjects (specifically Subject V-88) has revealed an absolute anatomical boundary. The R.E.D. Virus completely refuses to occupy tissue that has already been altered or crystallized by extra-dimensional Void matter.</p>
+                        <blockquote>
+                            "The R.E.D. fluid actively swims away from the matte-black anomalies. It senses the temporal limbo of the Voided cells and treats them as absolute dead-zones, choosing to bypass the host entirely rather than assimilate it." — Dr. Adriano
+                        </blockquote>
+
+                        <p style="margin-top:20px;"><strong>2. Specimen 01a (Amelia Anderson) Adaptation</strong><br>
+                        During her transit through the middle levels of Laboratory 237, Amelia Anderson sustained severe ocular trauma, exposing her left hemisphere directly to a concentrated stream of R.E.D. fluid. Rather than succumbing to stage-three sentient assimilation, Amelia's existing Fungal Hivemind Integration acted as a biological shield. Her unique biology successfully copied the R.E.D. strain's blood-control capabilities while maintaining complete cognitive autonomy, granting her manual command over localized host-mass manipulation.</p>
+
+                        <p style="margin-top:20px;"><strong>3. Project: DEER Exemption</strong><br>
+                        Deep within the Tier 3 sub-surface mining caverns, the rogue experiment cataloged as Project: DEER remains entirely immune to the pathogen. The host roams the fluid reservoirs without displaying any signs of cellular conversion, suggesting a rare genetic or engineered variance that completely neutralizes the virus's binding receptors.</p>
+                    </div>
+
+                </div>
+
+                <div class="side-panel">
+                    
+                    <div class="biomass-monitor">
+                        <div style="font-size:11px; font-weight:bold; letter-spacing:1px;">FLUID RESIDUE THREAT LEVEL</div>
+                        <div class="fluid-pulse-indicator"></div>
+                        <div style="font-size:13px; font-weight:bold; color:#ff0033;">SENTIENT_MASS_ACTIVE</div>
+                    </div>
+
+                    <div class="biomass-monitor" style="text-align: left;">
+                        <div style="font-size:11px; font-weight:bold; letter-spacing:1px; margin-bottom:10px; border-bottom:1px solid #440510; padding-bottom:4px;">SEC_IV: TACTICAL CONTAINMENT</div>
+                        <div class="warn-text" style="font-size:11px; margin-bottom:10px;">[WARNING: STANDARD BIO-HAZARD PROTOCOLS INSUFFICIENT]</div>
+                        
+                        <div class="tactical-node">
+                            <strong>KINETIC INEFFECTIVENESS:</strong><br>
+                            Conventional ballistics fail. Damaging host flesh merely spills the thickened fluid, expanding local infection perimeters.
+                        </div>
+
+                        <div class="tactical-node">
+                            <strong>THERMAL ELIMINATION:</strong><br>
+                            Complete thermal incineration at temperatures exceeding 1200°C is the only verified matrix for structure destruction.
+                        </div>
+
+                        <div class="tactical-node">
+                            <strong>THE ANGEL DEPLOYMENTS:</strong><br>
+                            Authorized via Division Omega. Out-of-phase molecular mechanics bypass tissue to boil the pathogen core instantly.
+                        </div>
+                    </div>
+
+                    <div>
+                        <button class="terminal-action-btn" onclick="executeArchiveLinkOverride()">EXECUTE RECOVERY CONVERSION</button>
+                        <div id="terminal-status-footer" style="font-size:10px; color:#551122; text-align:center; margin-top:8px;">
+                            [DATABASE LOG CLOSED // MONITOR SECURE]
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Open/Close toggle engine for individual Stage items
+        function toggleStageDrawer(targetStageId) {
+            const bodyNode = document.getElementById(`body-${targetStageId}`);
+            const tabNode = document.getElementById(`tab-${targetStageId}`);
+            
+            // Check current display state metrics
+            const isCurrentlyOpen = bodyNode.style.display === "block";
+            
+            // Wipe alternative drawers clean first to simulate step tracking isolation
+            document.querySelectorAll('.stage-body').forEach(b => b.style.display = "none");
+            document.querySelectorAll('.stage-tab').forEach(t => t.classList.remove('active-stage'));
+
+            if (!isCurrentlyOpen) {
+                bodyNode.style.display = "block";
+                tabNode.classList.add('active-stage');
+            }
+        }
+
+        // Simulates deep terminal archive data redirection logic
+        function executeArchiveLinkOverride() {
+            const footerLabel = document.getElementById('terminal-status-footer');
+            footerLabel.style.color = "#ff0033";
+            footerLabel.innerText = "[CONVERTING RECOVERY ARCHIVES... REDIRECTING PORTAL...]";
+            
+            setTimeout(() => {
+                // Route this link anchor directly to your emergency protocol asset matrix page
+                window.location.href = "Recovery_conversation_red.html";
+            }, 1200);
+        }
+    </script>
+</body>
+</html>

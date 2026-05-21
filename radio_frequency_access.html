@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P&C Inc. - Radio Frequency Access</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="folder-page radio-access-page">
+    <div class="background-animation"></div>
+    <div class="vhs-overlay" aria-hidden="true"></div>
+    <div class="vhs-grain" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="login-box">
+            <div class="logo-section">
+                <img src="Logo.png" alt="Pascoe & Camble Inc logo" class="site-logo">
+                <h1>RADIO FREQUENCY ACCESS</h1>
+                <p class="subtitle">[SECURITY CLEARANCE: LEVEL 4 REQUIRED]</p>
+                <p class="warning">[TUNE THE WHEEL TO OPEN SPECIALIZED LOGS]</p>
+            </div>
+
+            <div class="radio-panel">
+                <div class="frequency-header">RADIO BAND</div>
+                <div class="frequency-display" id="frequencyDisplay">106.7 MHz</div>
+                <div class="dial-container">
+                    <div class="dial-wheel" id="dialWheel">
+                        <div class="dial-pointer"></div>
+                        <div class="dial-center">TUNE</div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="freqDown" class="radio-btn">◄</button>
+                    <input type="text" id="frequencyInput" class="frequency-input" value="106.7" autocomplete="off">
+                    <button id="freqUp" class="radio-btn">►</button>
+                </div>
+                <input type="range" id="frequencySlider" min="80" max="220" step="0.1" value="106.7" style="display: none;">
+
+                <p class="radio-instruction">Turn the frequency wheel into alignment with the station marker until the exact broadcast shows. You may also enter a frequency directly.</p>
+
+                <button id="unlockLogsButton" class="unlock-btn" style="display: none;">OPEN 198.4 SPECIALIZED LOGS</button>
+                <p class="radio-note"> Radiofrequency access. </p>
+            </div>
+
+            <div class="links-section" style="margin-top: 30px; justify-content: center; flex-direction: column; gap: 14px;">
+                <a href="dashboard.html" class="link-item">Back to Secure Dashboard</a>
+                <a href="index.html" class="link-item">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const frequencies = [
+                { frequency: 198.4, label: '198.4 SPECIALIZED LOGS', page: 'radio_specialized_logs.html' },
+                { frequency: 102.7, label: '102.7 BROADCAST LOGS', page: 'radio_specialized_logs_102_7.html' },
+                { frequency: 98.7, label: '98.7 RESONANCE LOGS', page: 'radio_specialized_logs_98_7.html' },
+                { frequency: 215.7, label: '215.7 PRIVATE EXECUTIVE BROADCAST', page: 'radio_specialized_logs_215_7.html' }
+            ];
+            const display = document.getElementById('frequencyDisplay');
+            const slider = document.getElementById('frequencySlider');
+            const input = document.getElementById('frequencyInput');
+            const dial = document.getElementById('dialWheel');
+            const unlockButton = document.getElementById('unlockLogsButton');
+            const freqUp = document.getElementById('freqUp');
+            const freqDown = document.getElementById('freqDown');
+            let isDragging = false;
+
+            function formatFrequency(value) {
+                return parseFloat(value).toFixed(1);
+            }
+
+            function clampFrequency(value) {
+                return Math.min(220, Math.max(80, value));
+            }
+
+            function findMatchingFrequency(value) {
+                return frequencies.find(f => Math.abs(f.frequency - value) < 0.05);
+            }
+
+            function updateTuner(value) {
+                const frequency = clampFrequency(parseFloat(value));
+                slider.value = frequency.toFixed(1);
+                input.value = frequency.toFixed(1);
+                display.textContent = formatFrequency(frequency) + ' MHz';
+                const rotation = ((frequency - 80) / 140) * 300 - 150;
+                dial.style.transform = 'rotate(' + rotation + 'deg)';
+
+                const match = findMatchingFrequency(frequency);
+                if (match) {
+                    unlockButton.textContent = 'OPEN ' + match.label;
+                    unlockButton.dataset.target = match.page;
+                    unlockButton.style.display = 'inline-block';
+                } else {
+                    unlockButton.style.display = 'none';
+                }
+            }
+
+            function getAngleFromEvent(event) {
+                const rect = dial.getBoundingClientRect();
+                const x = event.clientX - rect.left - rect.width / 2;
+                const y = event.clientY - rect.top - rect.height / 2;
+                let angle = Math.atan2(y, x) * 180 / Math.PI;
+                if (angle < -150) angle = -150;
+                if (angle > 150) angle = 150;
+                return angle;
+            }
+
+            function frequencyFromAngle(angle) {
+                return ((angle + 150) / 300) * 140 + 80;
+            }
+
+            dial.addEventListener('pointerdown', function(event) {
+                isDragging = true;
+                dial.setPointerCapture(event.pointerId);
+                updateTuner(frequencyFromAngle(getAngleFromEvent(event)));
+            });
+
+            dial.addEventListener('pointermove', function(event) {
+                if (!isDragging) return;
+                updateTuner(frequencyFromAngle(getAngleFromEvent(event)));
+            });
+
+            dial.addEventListener('pointerup', function() {
+                isDragging = false;
+            });
+
+            dial.addEventListener('pointerleave', function() {
+                isDragging = false;
+            });
+
+            input.addEventListener('change', function() {
+                const value = parseFloat(this.value);
+                if (!isNaN(value)) {
+                    updateTuner(value);
+                } else {
+                    updateTuner(slider.value);
+                }
+            });
+
+            freqUp.addEventListener('click', function() {
+                updateTuner(parseFloat(slider.value) + 0.1);
+            });
+
+            freqDown.addEventListener('click', function() {
+                updateTuner(parseFloat(slider.value) - 0.1);
+            });
+
+            unlockButton.addEventListener('click', function() {
+                const targetPage = unlockButton.dataset.target;
+                if (targetPage) {
+                    window.location.href = targetPage;
+                }
+            });
+
+            updateTuner(slider.value);
+        });
+    </script>
+</body>
+</html>

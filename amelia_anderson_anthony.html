@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P&C Inc. - Overseer Asset Profile</title>
+    <style>
+        /* Retro Terminal Styling Block */
+        body {
+            background-color: #080808;
+            color: #aaa;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Screen Glitch & Overlay Emulation */
+        .vhs-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 6px 100%;
+            z-index: 99;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .login-box {
+            border: 2px solid #ff3333;
+            background: rgba(10, 0, 0, 0.95);
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(255, 51, 51, 0.3);
+            border-radius: 4px;
+        }
+
+        .logo-section {
+            text-align: center;
+            border-bottom: 2px dashed #ff3333;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #ff3333;
+            font-size: 24px;
+            margin: 10px 0 5px 0;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #ffaa00;
+            font-size: 14px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .warning {
+            color: #ff3333;
+            font-size: 12px;
+            margin-top: 5px;
+            animation: blink 1.5s infinite;
+        }
+
+        /* Profile Header Parameters Grid */
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            background: #140202;
+            padding: 15px;
+            border: 1px solid #441111;
+            margin-bottom: 25px;
+            font-size: 12px;
+        }
+
+        .meta-item strong {
+            color: #ff3333;
+        }
+
+        /* Asset Profiler Output Grid */
+        .radio-log-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .radio-log-entry {
+            border: 1px solid #444;
+            background: rgba(20, 20, 20, 0.8);
+            padding: 20px;
+            position: relative;
+        }
+
+        .radio-log-entry.active-risk {
+            border-color: #b500ff;
+            box-shadow: 0 0 10px rgba(181, 0, 255, 0.2);
+        }
+
+        .log-head {
+            font-weight: bold;
+            background: #333;
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 13px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .radio-log-entry.active-risk .log-head {
+            background: #b500ff;
+        }
+
+        /* Lists formatting inside profiles */
+        ul {
+            margin: 5px 0 10px 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        .highlight-text {
+            color: #ffaa00;
+        }
+
+        .void-text {
+            color: #b500ff;
+        }
+
+        .links-section {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            gap: 14px;
+            text-align: center;
+        }
+
+        .link-item {
+            color: #aaa;
+            text-decoration: none;
+            border: 1px solid #444;
+            padding: 10px;
+            background: #111;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .link-item:hover {
+            background: #ff3333;
+            color: #000;
+            border-color: #ff3333;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body class="folder-page radio-logs-page">
+    <div class="vhs-overlay" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="login-box">
+            
+            <div class="logo-section">
+                <h1>PASCOE & CAMBLE INC.</h1>
+                <p class="subtitle">[DATABASE NODE: DIV_ALPHA_SUB_04]</p>
+                <p class="warning">[SECURITY OVERVIEW // LEVEL 4 OVERSEER CLEARANCE REQUIRED]</p>
+            </div>
+
+            <div class="meta-grid">
+                <div class="meta-item"><strong>SYSTEM STATUS:</strong> MONITORING</div>
+                <div class="meta-item"><strong>TIMESTAMP:</strong> 2026-05-19T22:12:00Z</div>
+                <div class="meta-item"><strong>BRANCH:</strong> Division_Alpha_Subterranean</div>
+                <div class="meta-item"><strong>GOVERNING BODY:</strong> Pascoe_Board_Omega</div>
+            </div>
+
+            <div style="border: 1px dashed #ffaa00; padding: 15px; margin-bottom: 25px; background: rgba(255, 170, 0, 0.03);">
+                <span style="color: #ffaa00; font-weight: bold; display: block; margin-bottom: 8px;">TARGET IDENTITY SPECIFICATIONS:</span>
+                <strong>NAME:</strong> Amelia Anderson | <strong>DESIGNATION:</strong> Clone_Template_CS23<br>
+                <strong>ALIAS:</strong> "The Prodigy" | <strong>LINEAGE:</strong> Separated Twin of Veronica Anthony<br>
+                <strong>BIOLOGICAL AGE:</strong> 16 | <strong>BUILD:</strong> Athletic | <strong>DERMAL OCULAR:</strong> Pale White / Right: Brown, Left: Bandaged<br>
+                <strong>DISTINGUISHING MARKS:</strong> 
+                <ul>
+                    <li>Facial Bandaid Pre-Termination</li>
+                    <li>Linear Scar Cheek-To-Ear Post-Awakening</li>
+                    <li class="void-text">Asymmetrical Void Black Skin (Left Hemisphere)</li>
+                </ul>
+            </div>
+
+            <div class="radio-log-grid">
+                
+                <div class="radio-log-entry">
+                    <div class="log-head">EVOLUTIONARY STATE 01 // BASELINE CLONE [STATUS: TERMINATED]</div>
+                    <p><strong>[CHRONOLOGICAL RECORD]:</strong> Engineered from template CS-23 (Sydney Anthony Anderson). Intended for Lab 237 Dead-Zone exploration. Transferred to Richard Playcare Testing Facility at Age 5. Experienced cellular deceleration via project RP-17. Returned to P&C Inc. for experimental Super Serum injection.</p>
+                    <p><strong>[COMBAT HISTORY]:</strong> Conducted high-profile assassination attempts against Kingwell HQ, civilian asset Robbie, and the abduction of Veronica Anthony.</p>
+                    <p><strong>[TERMINATION MANIFEST]:</strong> Unmasked, gassed, shot, and subsequently dismembered/incinerated on an open road to prevent localized Polonium-210 nuclear detonation failsafe.</p>
+                    <p><strong>[RETRIEVED ABILITIES]:</strong></p>
+                    <ul>
+                        <li>Hallucinations (Tactile, Auditory, Visual)</li>
+                        <li>Suit-Injected Blood Regeneration</li>
+                        <li>Low-Tier Cybernetic Visor Hacking</li>
+                        <li>Thermobaric Radiation Explosion Upon Death</li>
+                    </ul>
+                </div>
+
+                <div class="radio-log-entry">
+                    <div class="log-head">EVOLUTIONARY STATE 02 // AWAKENED FUNGAL REBIRTH [STATUS: SUPERSEDED]</div>
+                    <p><strong>[CHRONOLOGICAL RECORD]:</strong> Fungal spore cultivation within charred skeletal remains stimulated by twin sibling Veronica Anthony inside Lab 237.</p>
+                    <p><strong>[BEHAVIORAL PROFILE]:</strong> Spared Veronica Anthony; attempted reconciliation with independent asset Eun. Conducted rogue medical intervention on Veronica to combat systemic viral degradation via skull reconstruction and fungal lining.</p>
+                    <p><strong>[RETRIEVED ABILITIES]:</strong></p>
+                    <ul>
+                        <li class="highlight-text">Advanced Brainwave and Nerve Control</li>
+                        <li class="highlight-text">Fungal Hivemind Command</li>
+                        <li>Rapid Radiation-Accelerated Cellular Regeneration</li>
+                        <li>Systemic Overdrive Visorless Hacking</li>
+                        <li>Toxic Pathogen Respiration Immunity</li>
+                        <li>Infectious Spore Exhalation Motor Control</li>
+                        <li>Flesh and Muscle Shaping At-Will</li>
+                    </ul>
+                </div>
+
+                <div class="radio-log-entry active-risk">
+                    <div class="log-head">EVOLUTIONARY STATE 03 // VOID RETURNED [STATUS: ACTIVE // HIGH RISK]</div>
+                    <p><strong>[CHRONOLOGICAL RECORD]:</strong> Escaped lower tiers of Lab 237 via elevator shaft after extensive containment within the extra-dimensional Void.</p>
+                    <p><strong>[MUTATION DATA]:</strong> Infected by the R.E.D. Virus biomass via eye trauma in the middle levels; built total physiological resistance and copied blood control attributes.</p>
+                    <p><strong>[SYMBIOSIS TAG]:</strong> Merged cognitive profiles with the Voidwalker parasite after demonstrating brain-deterioration immunity.</p>
+                    <p><strong>[RETRIEVED ABILITIES]:</strong></p>
+                    <ul>
+                        <li class="void-text">Indestructible Left Void Hemisphere</li>
+                        <li class="void-text">Void Matter Morphing and Spike Generation</li>
+                        <li class="void-text">Voidwalker Hallucination Projection</li>
+                        <li style="color: #ff3333;">Hostile R.E.D. Virus Blood Control</li>
+                        <li>Immunity To Secondary Voidwalker Infection</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="links-section">
+                <a href="radio_frequency_access.html" class="link-item">Return to Main Data Tree</a>
+                <a href="dashboard.html" class="link-item">Return to Secure Overseer Terminal</a>
+                <a href="The_middle_city.html" class="link-item"> The Middle City Overview</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+```

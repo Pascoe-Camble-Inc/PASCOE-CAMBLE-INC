@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P&C Inc. - Doctor Miller Tests</title>
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        body {
+            background: #090000;
+            color: #ffb3b3;
+        }
+        body.red-terminal-page::after {
+            content: 'TERMINAL FILTER MODE';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            padding-left: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #ffb3b3;
+            background: rgba(50, 0, 0, 0.96);
+            border-bottom: 1px solid rgba(255, 74, 74, 0.4);
+            pointer-events: none;
+            z-index: 9;
+        }
+        .login-box {
+            background: rgba(32, 0, 0, 0.98);
+            border: 1px solid rgba(255, 74, 74, 0.5);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.18);
+        }
+        .logo-section h1 {
+            color: #ff4f4f;
+        }
+        .logo-section .subtitle,
+        .logo-section .warning {
+            color: #ff8a8a;
+        }
+        .test-panel {
+            margin-top: 24px;
+            background: rgba(35, 0, 0, 0.95);
+            border: 1px solid rgba(255, 74, 74, 0.35);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: inset 0 0 0 1px rgba(255, 0, 0, 0.08);
+        }
+        .test-links {
+            display: grid;
+            gap: 14px;
+            margin-top: 18px;
+        }
+        .test-link {
+            display: block;
+            padding: 16px 18px;
+            background: rgba(50, 0, 0, 0.75);
+            border: 1px solid rgba(255, 74, 74, 0.35);
+            border-radius: 10px;
+            color: #ffb3b3;
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+        }
+        .test-link:hover {
+            background: rgba(120, 0, 0, 0.8);
+        }
+        .secret-note {
+            color: #ff8a8a;
+            opacity: 0.95;
+            margin-top: 10px;
+        }
+        .login-box .link-item {
+            color: #ff6b6b;
+        }
+        .login-box .link-item:hover {
+            color: #ff8a8a;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="folder-page red-terminal-page">
+    <div class="background-animation"></div>
+    <div class="vhs-overlay" aria-hidden="true"></div>
+    <div class="vhs-grain" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="login-box">
+            <div class="logo-section">
+                <img src="/Logo.png" alt="Pascoe & Camble Inc logo" class="site-logo">
+                <h1>DOCTOR MILLER TESTS</h1>
+                <p class="subtitle">[SECURE TEST COLLECTION]</p>
+                <p class="warning">[SECURE ACCESS ONLY]</p>
+            </div>
+
+            <div class="test-panel">
+                <p>These videos are meant to be seen only by level 5 personnel. Any others may face disciplinary action.</p>
+                <div class="test-links">
+                    <a class="test-link" href="https://www.youtube.com/watch?v=5qap5aO4i9A" target="_blank" rel="noopener noreferrer">Test Video 01 - Neural Signal Capture</a>
+                    <a class="test-link" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" target="_blank" rel="noopener noreferrer">Test Video 02 - Subject Observation Feed</a>
+                    <a class="test-link" href="https://www.youtube.com/watch?v=3JZ_D3ELwOQ" target="_blank" rel="noopener noreferrer">Test Video 03 - Experimental Containment Log</a>
+                </div>
+                <p class="secret-note">Page path: /doctormiller/tests</p>
+            </div>
+
+            <div class="links-section" style="margin-top: 30px; justify-content: flex-start;">
+                <a href="/dashboard.html" class="link-item">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pascoe & Camble Inc. - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="vhs-overlay" aria-hidden="true"></div>
+    <div class="vhs-grain" aria-hidden="true"></div>
+    <button id="revealPasscodeBtn" class="passcode-toggle-btn" aria-label="Reveal Restricted Access">
+        <img src="1.png" alt="Reveal" class="P&C_pfp" width="50" height="50">
+    </button>
+    <div class="container">
+        <div class="dashboard-container">
+            <div class="login-box">
+                <div class="logo-section">
+                    <img src="Logo.png" alt="Pascoe & Camble Inc logo" class="site-logo">
+                    <h1>SECURE DASHBOARD</h1>
+                    <p class="subtitle">Choose a file to inspect</p>
+                    <p class="clearance-badge">CLEARANCE LEVEL: 4</p>
+                    <p class="secure-message">"A Better Future, Manufactured From Within."</p>
+                </div>
+
+                <div class="dashboard-links">
+                    <a class="dashboard-link" href="alpha.html">Division Alpha Overview</a>
+                    <a class="dashboard-link" href="omega.html">Division Omega Overview</a>
+                    <a class="dashboard-link" href="brief.html">Classified Brief</a>
+                    <a class="dashboard-link" href="log.html">Access Log</a>
+                    <a class="dashboard-link" href="projects_and_operations.html">Projects & Operations</a>
+                    <a class="dashboard-link" href="camble_family_legacy_experiments.html">The Camble Family Legacy & Experiments</a>
+                    <a class="dashboard-link" href="anomalies_unclassified_phenomena.html">Anomalies & Unclassified Phenomena</a>
+                    <a class="dashboard-link" href="executive_master_chart.html">Executive Master Chart</a>
+                    <a class="dashboard-link" href="radio_frequency_access.html">Radio Frequency Access</a>
+                </div>
+
+                <div class="links-section" style="margin-top: 30px; justify-content: center;">
+                    <a href="index.html" class="link-item">Logout</a>
+                </div>
+            </div>
+
+            <div class="login-box passcode-box" id="passcodeBox">
+                <div class="passcode-section">
+                    <h2>RESTRICTED ACCESS</h2>
+                    <p class="passcode-subtitle">Enter Clearance Code</p>
+                    <div class="passcode-input-group">
+                        <input type="password" id="passcodeInput" class="passcode-input" placeholder="_ _ _ _ _" maxlength="5" autocomplete="off">
+                    </div>
+                    <p class="passcode-hint">5 Letters Required</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a class="hidden-link" href="secret.html">Memory Dump</a>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const passcodeInput = document.getElementById('passcodeInput');
+            const passcodeBox = document.getElementById('passcodeBox');
+            const revealBtn = document.getElementById('revealPasscodeBtn');
+            const dashboardContainer = document.querySelector('.dashboard-container');
+            const CORRECT_PASSCODE = 'BOXES';
+
+            // Start hidden
+            if (dashboardContainer) dashboardContainer.classList.remove('show-passcode');
+
+            // Show the passcode box when the top-right placeholder button is clicked
+            revealBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (dashboardContainer.classList.contains('show-passcode')) {
+                    dashboardContainer.classList.remove('show-passcode');
+                } else {
+                    dashboardContainer.classList.add('show-passcode');
+                    // focus the input after it becomes visible
+                    setTimeout(() => passcodeInput.focus(), 120);
+                }
+            });
+
+            passcodeInput.addEventListener('input', function() {
+                const value = this.value.toUpperCase();
+
+                if (value.length === 5 && value === CORRECT_PASSCODE) {
+                    unlockPasscodeBox();
+                }
+            });
+
+            function unlockPasscodeBox() {
+                passcodeBox.classList.add('unlocked');
+
+                const restrictedLinks = [
+                    { href: 'classified_screens.html', label: 'Surveillance Array' },
+                    { href: 'cassie/', label: 'Interactive AI: Cassie' },
+                    { href: 'amelia_anderson_anthony.html', label: 'Amelia Anderson Anthony' },
+                    { href: 'R.E.D.html', label: 'Red Virus Information' },
+                    { href: 'secure_network.html', label: 'Network' },
+                    { href: 'system_diagnostics.html', label: 'System Diagnostics' },
+                    { href: 'voidwalker.html', label: 'VOIDWALKER BYPASS' }
+                ];
+
+                const passcodeSection = passcodeBox.querySelector('.passcode-section');
+                passcodeSection.innerHTML = '<h2>ACCESS GRANTED ∞</h2><div class="restricted-links">';
+
+                const linksContainer = passcodeSection.querySelector('.restricted-links');
+                restrictedLinks.forEach(link => {
+                    const linkElement = document.createElement('a');
+                    linkElement.href = link.href;
+                    linkElement.className = 'restricted-link';
+                    linkElement.textContent = link.label;
+                    linksContainer.appendChild(linkElement);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⊗ P&C INC. - RECOVERY CONVERSATION INTERCEPT ⊗</title>
+    <style>
+        /* Void Encryption Terminal Theme */
+        body {
+            background-color: #030105;
+            color: #d2a6ff;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.4) 50%), linear-gradient(90deg, rgba(140, 0, 255, 0.03), rgba(0, 0, 0, 0), rgba(90, 0, 255, 0.03));
+            background-size: 100% 4px, 5px 100%;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .terminal-wrapper {
+            width: 100%;
+            max-width: 900px;
+            z-index: 10;
+        }
+
+        .terminal-frame {
+            border: 2px solid #5a189a;
+            background: rgba(12, 3, 22, 0.97);
+            padding: 30px;
+            box-shadow: 0 0 35px rgba(181, 0, 255, 0.15);
+            position: relative;
+        }
+
+        /* Top Security Header Strip */
+        .top-strip {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #5a189a;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+        }
+
+        .signal-pulse {
+            color: #b500ff;
+            text-shadow: 0 0 8px rgba(181, 0, 255, 0.6);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Diagnostic Status Array */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            font-size: 12px;
+        }
+
+        .status-card {
+            border: 1px solid #3c096c;
+            background: rgba(24, 7, 44, 0.4);
+            padding: 12px;
+        }
+
+        .status-card span {
+            color: #e0aaff;
+            font-weight: bold;
+        }
+
+        /* Interactive Control Frame */
+        .control-deck {
+            background: #090214;
+            border: 1px solid #5a189a;
+            padding: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .decrypt-btn {
+            background: transparent;
+            color: #b500ff;
+            border: 1px solid #b500ff;
+            padding: 10px 20px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .decrypt-btn:hover:not(:disabled) {
+            background: #b500ff;
+            color: #030105;
+            box-shadow: 0 0 15px #b500ff;
+        }
+
+        .decrypt-btn:disabled {
+            border-color: #3c096c;
+            color: #5a189a;
+            cursor: not-allowed;
+        }
+
+        /* Chat Display Interface Screen */
+        .conversation-screen {
+            background: #000;
+            border: 1px solid #3c096c;
+            height: 400px;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Message Bubble Blocks Custom Formatting */
+        .msg-block {
+            max-width: 85%;
+            line-height: 1.5;
+            font-size: 13px;
+            padding: 12px 16px;
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        /* Speaker Types Formatting layout */
+        .msg-surface {
+            align-self: flex-start;
+            background: rgba(90, 24, 154, 0.15);
+            border-color: #5a189a;
+            color: #e0aaff;
+        }
+        .msg-surface .speaker-tag {
+            color: #bd93f9;
+            font-weight: bold;
+            margin-bottom: 4px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .msg-adriano {
+            align-self: flex-start;
+            background: rgba(181, 0, 255, 0.08);
+            border-color: #7b2cbf;
+            color: #f3e5f5;
+        }
+        .msg-adriano .speaker-tag {
+            color: #d685ff;
+            font-weight: bold;
+            margin-bottom: 4px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .msg-void {
+            align-self: flex-end;
+            background: rgba(15, 2, 28, 0.9);
+            border-color: #b500ff;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(181, 0, 255, 0.2);
+            animation: textGlitchEffect 0.6s step-end infinite;
+        }
+        .msg-void .speaker-tag {
+            color: #ff33ff;
+            font-weight: bold;
+            text-shadow: 0 0 6px #b500ff;
+            margin-bottom: 4px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        /* Hidden Destination Routing Anchor */
+        .bridge-route {
+            display: block;
+            text-align: center;
+            background: #100220;
+            border: 1px dashed #b500ff;
+            color: #fff;
+            padding: 14px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-top: 25px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 2s ease, transform 2s ease;
+        }
+        .bridge-route.visible-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .bridge-route:hover {
+            background: #b500ff;
+            color: #000;
+            box-shadow: 0 0 20px #b500ff;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(181, 0, 255, 0.6); }
+            50% { opacity: 0.4; text-shadow: 0 0 2px rgba(181, 0, 255, 0.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <div class="terminal-wrapper">
+        <div class="terminal-frame">
+
+            <div class="top-strip">
+                <div>SOURCE IDENTIFIER: SEC_RECOVERY_LOG_B</div>
+                <div class="signal-pulse">● RECOVERY CORE INTERCEPT ACTIVE</div>
+                <div>NODE FREQUENCY: 114.9 MHz</div>
+            </div>
+
+            <div class="status-grid">
+                <div class="status-card">DATA PACKET STATE: <span>FRACTURED // DECRYPTABLE</span></div>
+                <div class="status-card">TARGET ORIGIN: <span>LAB 237 VIEWING DECK REMNANTS</span></div>
+                <div class="status-card">DECRYPTION KEY: <span>OMEGA-909-BYPASS</span></div>
+            </div>
+
+            <div class="control-deck">
+                <div style="font-size: 12px;" id="deck-status">READY TO SYNCHRONIZE DATA PACKETS...</div>
+                <button class="decrypt-btn" id="trigger-btn" onclick="executeDecryptionSequence()">INITIALIZE SIGNAL RECONSTRUCTION</button>
+            </div>
+
+            <div class="conversation-screen" id="conversation-output">
+                <div style="color: #5a189a; font-style: italic; font-size: 12px; text-align: center;" id="placeholder-text">
+                    [AWAITING COMMAND TERMINAL LINK STABILIZATION...]
+                </div>
+            </div>
+
+            <a href="INCIDENT BLACKBOX FORENSICS.html" class="bridge-route" id="forward-route">
+                ⊗ LAB 237 INCIDENT BLACKBOX FORENSICS ⊗
+            </a>
+
+        </div>
+    </div>
+
+    <script>
+        // Fragment Conversation Database Object Sequence
+        const conversationStreamData = [
+            {
+                speaker: "surface",
+                name: "OMEGA COMMAND [SURFACE MONITOR]",
+                text: "Viewing Deck 728, respond. We are registering high-voltage monitor failure loops. The automatic security locks have fired. Adriano, report status immediately."
+            },
+            {
+                speaker: "adriano",
+                name: "DR. ADRIANO [LAB 237 BULKHEADS]",
+                text: "The glass has shattered. I am recording this using the backup manual microphone line on the floor panel. Do not override the automated doors from the surface. I repeat: do not lift the barriers."
+            },
+            {
+                speaker: "surface",
+                name: "OMEGA COMMAND [SURFACE MONITOR]",
+                text: "We have heavy machinery arriving at the upper elevator shaft. What happened to Subject V-88? Structural telemetry indicates the cell is empty."
+            },
+            {
+                speaker: "adriano",
+                name: "DR. ADRIANO [LAB 237 BULKHEADS]",
+                text: "The cell isn't empty. The cell has grown. The physical boundaries are no longer registering metrics. V-88 isn't using his lungs to communicate anymore—he's broadcasting directly into the firewalls. The neural feedback loop is catching everyone on the viewing deck channels."
+            },
+            {
+                speaker: "void",
+                name: "BROADCAST DRIFT FREQUENCY [V-88 // OUT OF PHASE]",
+                text: "Why do you keep sending trucks to the entrance, Command? You think you are pulling resources up the line, but you are just letting the stairs drop lower. The Angel is already vibrating beneath the tiles."
+            },
+            {
+                speaker: "surface",
+                name: "OMEGA COMMAND [SURFACE MONITOR]",
+                text: "Signal interference verified. The frequency line is experiencing massive multi-tonal distortion. Adriano, can you reach the neuro-dampener release triggers on the console frame?"
+            },
+            {
+                speaker: "adriano",
+                name: "DR. ADRIANO [LAB 237 BULKHEADS]",
+                text: "The console isn't there anymore. There's only static and the pigmentation shift. The R.E.D. fluid on the middle levels is reacting to the localized space tear. It's pulling away... it treats this sector like an absolute dead zone."
+            },
+            {
+                speaker: "void",
+                name: "BROADCAST DRIFT FREQUENCY [V-88 // OUT OF PHASE]",
+                text: "The cage is non-responsive, Doctor. The countdown is over because the Void doesn't draw lines in the soil. Open your eyes. Let's look at the dark together."
+            },
+            {
+                speaker: "surface",
+                name: "OMEGA COMMAND [SURFACE MONITOR]",
+                text: "Line 728 lost. System override initiated. Implementing public relations narrative loop. Protocol 909-Voidwalker is now completely live. God help us."
+            }
+        ];
+
+        function executeDecryptionSequence() {
+            const btn = document.getElementById('trigger-btn');
+            const statusLabel = document.getElementById('deck-status');
+            const outputWindow = document.getElementById('conversation-output');
+
+            btn.disabled = true;
+            document.getElementById('placeholder-text').style.display = 'none';
+            
+            let sequenceIndex = 0;
+
+            statusLabel.innerText = "RECONSTRUCTING SIGNAL STREAM FRAGMENTS...";
+            statusLabel.style.color = "#ffaa00";
+
+            const conversionRunner = setInterval(() => {
+                if (sequenceIndex < conversationStreamData.length) {
+                    const activeLine = conversationStreamData[sequenceIndex];
+                    
+                    const msgDiv = document.createElement('div');
+                    msgDiv.className = `msg-block msg-${activeLine.speaker}`;
+                    
+                    msgDiv.innerHTML = `
+                        <div class="speaker-tag">${activeLine.name}</div>
+                        <div>${activeLine.text}</div>
+                    `;
+
+                    outputWindow.appendChild(msgDiv);
+                    outputWindow.scrollTop = outputWindow.scrollHeight; // Autoscroll viewport down
+                    sequenceIndex++;
+                    
+                    statusLabel.innerText = `DECRYPTING STREAM LINES: [0${sequenceIndex} // 0${conversationStreamData.length}]`;
+                } else {
+                    clearInterval(conversionRunner);
+                    statusLabel.innerText = "DECRYPTION COMPLETE // DATA ARCHIVE UNLOCKED";
+                    statusLabel.style.color = "#8aef8a";
+                    
+                    // Manifest the destination routing path gateway
+                    setTimeout(() => {
+                        document.getElementById('forward-route').classList.add('visible-link');
+                        outputWindow.scrollTop = outputWindow.scrollHeight;
+                    }, 800);
+                }
+            }, 1200); // Prints a conversational fragment sequentially every 1.2 seconds
+        }
+    </script>
+</body>
+</html>

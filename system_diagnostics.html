@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⊗ P&C INC. - SYSTEM DIAGNOSTICS ⊗</title>
+    <style>
+        /* Base CRT Architecture */
+        body {
+            background-color: #030803;
+            color: #4af24a; /* High-brightness terminal green */
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            background-size: 100% 4px, 6px 100%;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .diagnostics-wrapper {
+            width: 100%;
+            max-width: 900px;
+            z-index: 10;
+        }
+
+        .terminal-frame {
+            border: 2px solid #225522;
+            background: rgba(5, 12, 5, 0.98);
+            padding: 30px;
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.1);
+        }
+
+        /* Top Bar */
+        .top-strip {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #225522;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .status-pulse {
+            color: #4af24a;
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+
+        /* Diagnostic Hardware Grid Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .metric-card {
+            border: 1px solid #225522;
+            background: rgba(15, 30, 15, 0.6);
+            padding: 15px;
+            font-size: 13px;
+        }
+
+        .metric-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #fff;
+            border-bottom: 1px dashed #225522;
+            padding-bottom: 4px;
+        }
+
+        .stat-line {
+            display: flex;
+            justify-content: space-between;
+            margin: 6px 0;
+        }
+
+        .value-warn { color: #ffaa00; font-weight: bold; }
+        .value-crit { color: #ff3333; font-weight: bold; animation: blink 1s step-end infinite; }
+        .value-nominal { color: #4af24a; }
+
+        /* Scanning Progress Component */
+        .scan-container {
+            border: 1px solid #225522;
+            background: #020502;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .progress-bar-rail {
+            width: 100%;
+            height: 20px;
+            background: #112211;
+            border: 1px solid #225522;
+            position: relative;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #4af24a;
+            transition: width 0.1s linear;
+        }
+
+        .action-btn {
+            background: transparent;
+            color: #4af24a;
+            border: 1px solid #4af24a;
+            padding: 10px 20px;
+            font-family: inherit;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            background: #4af24a;
+            color: #030803;
+            box-shadow: 0 0 12px rgba(74, 242, 74, 0.4);
+        }
+
+        /* Real-time Event Log Console Output */
+        .live-console {
+            background: #000;
+            border: 1px solid #225522;
+            height: 180px;
+            padding: 15px;
+            font-size: 12px;
+            overflow-y: auto;
+            line-height: 1.5;
+            color: #7cfc00;
+        }
+
+        .console-entry {
+            margin-bottom: 4px;
+            border-bottom: 1px solid rgba(34, 85, 34, 0.1);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <div class="diagnostics-wrapper">
+        <div class="terminal-frame">
+
+            <div class="top-strip">
+                <div>MAINFRAME: P&C_DIAG_CORE_v4.1</div>
+                <div>NODE: LAB_237_MAIN_ARRAY</div>
+                <div class="status-pulse">● SYSTEM_MONITOR_ACTIVE</div>
+            </div>
+
+            <div class="metrics-grid">
+                
+                <div class="metric-card">
+                    <h3>[01] CORE CORE COMPLIANCE</h3>
+                    <div class="stat-line"><span>FRAME RATE DELAY:</span><span class="value-nominal">0.02ms</span></div>
+                    <div class="stat-line"><span>BUFFER MEMORY:</span><span class="value-nominal">STABLE</span></div>
+                    <div class="stat-line"><span>CENTRAL MATRIX:</span><span class="value-nominal">SYNCHRONIZED</span></div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>[02] LAB 237 ANOMALY METRICS</h3>
+                    <div class="stat-line"><span>SIGNAL FREQUENCY:</span><span class="value-warn">98.7 MHz (DRIFTING)</span></div>
+                    <div class="stat-line"><span>GATEWAY APERTURE:</span><span class="value-nominal">CONTAINED</span></div>
+                    <div class="stat-line"><span>TEMPORAL LIMBO REFACTOR:</span><span class="value-crit">ACCELERATING</span></div>
+                </div>
+
+                <div class="metric-card">
+                    <h3>[03] SPECIMEN BIOMETRICS TRACK</h3>
+                    <div class="stat-line"><span>SPECIMEN_01A STATUS:</span><span class="value-crit">ACTIVE_HIGH_RISK</span></div>
+                    <div class="stat-line"><span>VOIDWALKER SYMBIOSIS:</span><span class="value-crit">100% INTEGRATION</span></div>
+                    <div class="stat-line"><span>R.E.D. VIRUS LAYER:</span><span class="value-warn">MUTATING</span></div>
+                </div>
+
+            </div>
+
+            <div class="scan-container">
+                <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                    <strong>[DIAGNOSTIC TEST OVERRIDE RANGE]</strong>
+                    <span id="scan-percentage">READY TO MONITOR</span>
+                </div>
+                <div class="progress-bar-rail">
+                    <div class="progress-fill" id="progress-meter"></div>
+                </div>
+                <button class="action-btn" id="start-scan-btn" onclick="runDiagnosticsEngine()">INITIALIZE DIAGNOSTIC RANGE OVERRIDE</button>
+            </div>
+
+            <div class="live-console" id="terminal-output">
+                <div class="console-entry">[SYSTEM_INFO]: Database Node DIV_ALPHA_SUB_04_LOGS online. Minimum clearance level: LEVEL_2.</div>
+                <div class="console-entry">[SYSTEM_INFO]: Standby monitoring active. Press prompt array button above to force telemetry check override...</div>
+            </div>
+
+            <div style="margin-top: 25px; text-align: center; font-size: 12px;">
+                <span style="color: #225522;">COMMAND LINKAGE:</span> 
+                <a href="brief.html" style="color: #4af24a; text-decoration: underline; margin-left: 6px;">REQUEST_CLASSIFIED_BRIEF_MANIFEST</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const logDataSequencing = [
+            { text: "[INITIATING]: Access log telemetry mapping sequencing...", color: "#4af24a" },
+            { text: "[CHECKING]: Checking Terminal TERM-OMEGA-09 verification parameters...", color: "#4af24a" },
+            { text: "[ALERT]: Log timestamp 22:11:04 verified query asset target: SPECIMEN_01A_AMELIA.", color: "#ffaa00" },
+            { text: "[CHECKING]: Scanning lower tiers of Lab 237 bulkhead structural matrices...", color: "#4af24a" },
+            { text: "[WARNING]: Trace elements of extra-dimensional Void leakage detected in lower elevator shafts.", color: "#ffaa00" },
+            { text: "[ALERT]: Intended external intercept event by TERM-UNKNOWN-X confirmed at 05:28:40.", color: "#ff3333" },
+            { text: "[SECURITY]: Firewall protocol successfully blocked access payload 'CASSIE_ABSOLUTEEND_WARNING'.", color: "#4af24a" },
+            { text: "[MONITOR]: Asymmetrical Void tracker matching biological profile CS23 confirmed active.", color: "#ff3333" },
+            { text: "[CRITICAL]: Symbiosis with Voidwalker parasite profile active. Immune system status compromised.", color: "#ff3333" },
+            { text: "[SUCCESS]: Full diagnostic range override compilation sequence complete. Log entry archived.", color: "#4af24a" }
+        ];
+
+        function runDiagnosticsEngine() {
+            const btn = document.getElementById('start-scan-btn');
+            const progressMeter = document.getElementById('progress-meter');
+            const percentageText = document.getElementById('scan-percentage');
+            const consoleBox = document.getElementById('terminal-output');
+
+            btn.disabled = true;
+            let currentProgressionStep = 0;
+            let arrayLogIndex = 0;
+
+            // Diagnostic running timeline intervals
+            const intervalSpeedEngine = setInterval(() => {
+                currentProgressionStep += 1;
+                progressMeter.style.width = currentProgressionStep + '%';
+                percentageText.innerText = `SCANNING HARDWARE ARRAYS: ${currentProgressionStep}%`;
+
+                // Periodically push logs to the console window based on bar percentage thresholds
+                if (currentProgressionStep % 10 === 0 && arrayLogIndex < logDataSequencing.length) {
+                    const trackingData = logDataSequencing[arrayLogIndex];
+                    const entryWrapperNode = document.createElement('div');
+                    entryWrapperNode.className = 'console-entry';
+                    entryWrapperNode.style.color = trackingData.color;
+                    entryWrapperNode.innerText = `[${new Date().toISOString().split('T')[1].slice(0, 8)}] ${trackingData.text}`;
+                    
+                    consoleBox.appendChild(entryWrapperNode);
+                    consoleBox.scrollTop = consoleBox.scrollHeight; // Autoscroll to bottom
+                    arrayLogIndex++;
+                }
+
+                if (currentProgressionStep >= 100) {
+                    clearInterval(intervalSpeedEngine);
+                    percentageText.innerText = "OVERRIDE COMPILATION COMPLETE // STABLE";
+                    percentageText.style.color = "#4af24a";
+                }
+            }, 40); // Runs the full simulation scan animation loop over 4 seconds
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⊗ P&C INC. - SYSTEMATIC EMERGENCY DIRECTIVE ⊗</title>
+    <style>
+        /* Facility Emergency Architecture */
+        body {
+            background-color: #060606;
+            color: #ff3333; /* Default Code Red Crimson */
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 3s ease, color 3s ease;
+        }
+
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.5) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 4px, 5px 100%;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .terminal-wrapper {
+            width: 100%;
+            max-width: 950px;
+            z-index: 10;
+        }
+
+        .terminal-frame {
+            border: 2px solid #ff3333;
+            background: rgba(15, 5, 5, 0.98);
+            padding: 30px;
+            box-shadow: 0 0 35px rgba(255, 51, 51, 0.15);
+            position: relative;
+            transition: all 3s ease;
+        }
+
+        /* Top Alarm Headers */
+        .alarm-banner {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #ff3333;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            transition: border-color 3s ease;
+        }
+
+        .blink {
+            animation: textBlink 1.2s step-end infinite;
+        }
+
+        /* Gatekeeper Initialization Layer */
+        .terminal-gate {
+            text-align: center;
+            padding: 40px 20px;
+            border: 1px dashed #ff3333;
+            background: rgba(30, 5, 5, 0.3);
+        }
+
+        .override-btn {
+            background: transparent;
+            color: #ff3333;
+            border: 1px solid #ff3333;
+            padding: 12px 28px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .override-btn:hover {
+            background: #ff3333;
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.6);
+        }
+
+        /* Main Directive Document Layout (Hidden on Boot up) */
+        .directive-content {
+            display: none;
+            color: #ffaa00; /* Amber Warning Core Text */
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .section-header {
+            background: #3a0a0a;
+            color: #ff3333;
+            padding: 4px 10px;
+            font-weight: bold;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: background 3s ease, color 3s ease;
+        }
+
+        /* Tactical Matrix Table Style */
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin: 15px 0;
+        }
+
+        .matrix-table th, .matrix-table td {
+            border: 1px solid #ff3333;
+            padding: 10px;
+            text-align: left;
+            transition: border-color 3s ease;
+        }
+
+        .matrix-table th {
+            background: rgba(60, 10, 10, 0.5);
+            color: #fff;
+        }
+
+        /* Real-time Dynamic Status Panel */
+        .status-panel {
+            background: #000;
+            border: 1px solid #ff3333;
+            padding: 15px;
+            font-size: 12px;
+            margin-top: 25px;
+            color: #ff3333;
+            transition: border-color 3s ease, color 3s ease;
+        }
+
+        .checklist-item {
+            margin: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .checklist-item::before {
+            content: "[ ]";
+            position: absolute;
+            left: 0;
+            color: #ffaa00;
+        }
+
+        /* Post-Corrupted Injection Routing Block */
+        .void-intercept-route {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            background: #19022b;
+            border: 1px solid #b500ff;
+            color: #fff;
+            padding: 14px;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 2px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 2s ease, transform 2s ease;
+        }
+        .void-intercept-route.manifested {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .void-intercept-route:hover {
+            background: #b500ff;
+            color: #000;
+            box-shadow: 0 0 25px #b500ff;
+        }
+
+        /* Void Corrupted State Modifications */
+        .void-decayed-frame {
+            border-color: #6b00b3 !important;
+            box-shadow: 0 0 40px rgba(181, 0, 255, 0.3) !important;
+            background: rgba(8, 2, 15, 0.99) !important;
+        }
+        .void-decayed-text {
+            color: #c47aff !important;
+            text-shadow: 0 0 4px rgba(181, 0, 255, 0.4);
+        }
+
+        /* Core Animations */
+        @keyframes textBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <div class="terminal-wrapper">
+        <div class="terminal-frame" id="main-frame">
+
+            <div class="alarm-banner" id="banner-strip">
+                <div>CRITICAL DIRECTIVE // P&C INC.</div>
+                <div style="color: #ff3333;" id="alarm-title">CODE RED // PROTOCOL 909</div>
+                <div>STATUS: <span class="blink">LOCKDOWN</span></div>
+            </div>
+
+            <div class="terminal-gate" id="gate-barrier">
+                <div style="font-weight: bold; font-size: 15px;">⊗ OVERSEER LEVEL 5 AUTHORIZATION VECTOR DETECTED ⊗</div>
+                <p style="font-size: 12px; margin-top: 10px; color: #ffaa00;">Warning: Local sub-surface grids have suffered severe structural failure thresholds.</p>
+                <button class="override-btn" onclick="initializeTerminalSequence()">MOUNT ENCRYPTED EMERGENCY EMERGENCY DIRECTIVE</button>
+            </div>
+
+            <div class="directive-content" id="directive-wrapper">
+                <div style="text-align: center; border: 1px solid #ff3333; padding: 10px; background: rgba(40,10,10,0.2);" id="sub-notice-box">
+                    <strong>[SECURITY LEVEL: CODE RED // DIVISION OMEGA STRATEGIC PROTOCOL]</strong><br>
+                    <span>DISTRIBUTION: ALL SURFACE PUBLIC RELATIONS, FIELD OPERATIONS, & OMEGA UNITS</span>
+                </div>
+
+                <p style="margin-top: 20px; font-style: italic;">
+                    <strong>NOTICE:</strong> In the event of a structural failure at Laboratory 237 resulting in a Surface Leak of the Voidwalker Cognitive Parasite (Virus-VW) into the civilian population, all personnel must execute the following operational tiers without delay. Do not consult local municipal authorities.
+                </p>
+
+                <div class="section-header" id="sh-1">Tier I: Initial Identification & Vector Mapping</div>
+                <p>
+                    Because Virus-VW is an inter-dimensional cognitive parasite rather than a purely physical biological strain, standard quarantine lines will fail. Field agents must track the infection through behavioral and environmental anomalies.
+                </p>
+                <ul>
+                    <li><strong>The Sighting Index:</strong> Public reports regarding an unrecognized, recurring individual standing exactly 6'4" in height, exhibiting an asymmetrical body (half-shadowed/matte black, half-purple) with a fixed, static grin and minuscule black pupils, are to be treated as confirmed vectors.</li>
+                    <li><strong>Host Identification:</strong> Target individuals in the civilian grid displaying sudden, acute manic episodes, un-provoked outbursts of lethal violence, and distinct multi-tonal vocal shifts.</li>
+                    <li><strong>Optical Tracking:</strong> Deploy Division Omega mobile scanners to monitor public transit hubs. Look for individuals whose irises are actively undergoing a purple or translucent amber mutation.</li>
+                </ul>
+
+                <div class="section-header" id="sh-2">Tier II: Localized Containment Protocols</div>
+                <blockquote style="font-style: italic; border-left: 2px solid #ff3333; padding-left: 15px; margin: 10px 0;" id="bq-1">
+                    "Absolute isolation is not achieved by locking the doors, but by blinding the senses."
+                </blockquote>
+                <p><strong>1. Media Control & Information Blackout</strong></p>
+                <p>
+                    <em>The Hallucination Vector:</em> The Voidwalker parasite utilizes visual and auditory mediums to expand its cognitive reach. If an infected individual manages to broadcast their voice or image over public television networks, radio stations, or digital civilian grids, the transmission will act as a secondary exposure vector.<br>
+                    <em>Countermeasure:</em> Immediately trigger localized EMP dampeners across the affected municipality via KG-92 Naomi or tactical corporate batteries. Sever all civilian telecommunication towers and power infrastructure within a 50-mile radius of the initial sighting.
+                </p>
+                <p><strong>2. Tactical Engagement Parameters</strong></p>
+                <p>
+                    <em>Equipment Requisite:</em> All Division Omega field personnel deployed to the breach zone must equip specialized, sealed neuro-dampening tactical headgear and gas masks lined with customized air filtration loops.<br>
+                    <em>Tactical Engagement Note:</em> Do not engage in verbal dialogue or establish direct, un-shielded eye contact with infected civilian assets. The biological "broadcaster" function of the late-stage host can force vivid tactile and auditory hallucinations through local communication headsets.
+                </p>
+
+                <div class="section-header" id="sh-3">Tier III: Aggressive Countermeasures & Cleansing Matrix</div>
+                <table class="matrix-table" id="m-table">
+                    <thead>
+                        <tr>
+                            <th>Phase Vector</th>
+                            <th>Action Matrix</th>
+                            <th>Operational Objective</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Phase 1: Isolation</strong></td>
+                            <td>Deploy heavy armored concrete barriers to wall off the affected municipal border. Treat all individuals inside the grid as active or compromised hosts.</td>
+                            <td>Prevent interstate transit of the parasite.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 2: Biological Neutralization</strong></td>
+                            <td>If standard ballistics fail due to host tissue undergoing localized "Voided" structural shifts (matte-black, indestructible crystallization), deploy assets from Project: The Angel.</td>
+                            <td>Utilize out-of-phase kinetic strikes and direct halo-focal light beams to incinerate the host tissue down to structural ash.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phase 3: Environmental Purge</strong></td>
+                            <td>Flood the local air supply with a controlled dispersal of the K-203 Pathogen via aerial delivery assets to rapidly neutralize remaining surface vectors.</td>
+                            <td>Force absolute terminal respiratory shutdown across all remaining organic tissue within the zone.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="section-header" id="sh-4">Tier IV: Corporate Deniability & Media Scrubbing</div>
+                <p>
+                    Following a successful Tier III purge, the corporate public relations sector will execute the following stabilization loops:
+                </p>
+                <ul>
+                    <li><strong>The Cover Story:</strong> The localized blackout and subsequent loss of civilian life will be logged across international public channels as a catastrophic industrial failure involving an underground chemical pipeline explosion or an unprecedented tectonic shift.</li>
+                    <li><strong>Historical Erasure:</strong> All physical records, personal identifiers, and digital footprints of the affected municipality are to be permanently expunged from the central corporate database and civilian records. P&C Inc. will buy out the barren topography, designating it an official "Corporate Ecological Reserve Zone" enclosed by permanent electric fencing lines.</li>
+                </ul>
+
+                <div class="status-panel" id="s-panel">
+                    <div style="font-weight: bold; margin-bottom: 8px;">[P&C INC. CENTRAL SYSTEM DISPATCH]</div>
+                    <div style="margin-bottom: 12px; font-weight: bold; font-size: 14px; text-shadow: 0 0 5px red;" id="lockdown-alert">
+                        "PROTOCOL 909-VOIDWALKER HAS BEEN FULLY INITIATED."
+                    </div>
+                    <p style="font-size: 11px; margin: 0 0 12px 0; line-height: 1.4;">
+                        The central database has synchronized the safety firewalls across Division Alpha and Division Omega. All localized sub-surface nodes are now operating on isolated, hardwired backup battery grids. If your terminal experiences terminal multi-tonal audio interference or an optical distortion of the text interfaces, step away from the monitoring console immediately and destroy the display glass.
+                    </p>
+                    
+                    <strong>Checklist for Remaining Surface Personnel:</strong>
+                    <div class="checklist-item"><strong>Neuro-Dampeners:</strong> Verify that your headgear's circuit breaker is flipped to the ON position. If you hear whispering inside the headset that does not originate from Command, pull the emergency release pins.</div>
+                    <div class="checklist-item"><strong>Environmental Seals:</strong> Ensure class-four non-porous environmental suits are fully inflated. Do not attempt to breach or open any manual airlock gates to assist fleeing personnel from the middle levels of Laboratory 237.</div>
+                    <div class="checklist-item"><strong>Atmospheric Purge:</strong> Automated aerial dispersion arrays are currently venting K-203 Pathogen units over the surrounding forest perimeter. All exit vectors are closed.</div>
+                    
+                    <div style="margin-top: 15px; font-weight: bold; font-size: 11px; letter-spacing: 1px;" id="footer-logs">
+                        [THE CAGE IS UNRESPONSIVE] <br>
+                        [GOD HELP US ALL // DATA LOG ARCHIVE SAVED AND ENCRYPTED] <br>
+                        [SYSTEM TERMINAL DISCONNECTED // GOODBYE]
+                    </div>
+                </div>
+
+                <a href="dashboard.html" class="void-intercept-route" id="void-route-link">
+                    ⊗ DASHBOARD ⊗
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function initializeTerminalSequence() {
+            document.getElementById('gate-barrier').style.display = 'none';
+            
+            const content = document.getElementById('directive-wrapper');
+            content.style.display = 'block';
+
+            // Start the chronological system decay loop after contents render
+            setTimeout(executeVoidInfectionDecay, 3000);
+        }
+
+        function executeVoidInfectionDecay() {
+            // Step 1: Shift systemic interface frames to Void Purple Palette
+            document.body.style.backgroundColor = "#020005";
+            document.body.style.color = "#caa7ff";
+
+            const frame = document.getElementById('main-frame');
+            frame.classList.add('void-decayed-frame');
+
+            const textElementsToConvert = [
+                document.getElementById('directive-wrapper'),
+                document.getElementById('alarm-title'),
+                document.getElementById('lockdown-alert'),
+                document.getElementById('s-panel'),
+                document.getElementById('footer-logs')
+            ];
+
+            textElementsToConvert.forEach(el => {
+                if(el) el.classList.add('void-decayed-text');
+            });
+
+            // Adjust subcomponents borders and highlights inline smoothly
+            document.getElementById('banner-strip').style.borderColor = "#6b00b3";
+            document.getElementById('sub-notice-box').style.borderColor = "#6b00b3";
+            document.getElementById('sub-notice-box').style.background = "rgba(40, 0, 70, 0.2)";
+            document.getElementById('bq-1').style.borderColor = "#b500ff";
+            document.getElementById('s-panel').style.borderColor = "#6b00b3";
+
+            const headers = document.querySelectorAll('.section-header');
+            headers.forEach(h => {
+                h.style.background = "#24013d";
+                h.style.color = "#b500ff";
+            });
+
+            const cells = document.querySelectorAll('.matrix-table th, .matrix-table td');
+            cells.forEach(c => {
+                c.style.borderColor = "#6b00b3";
+            });
+            document.querySelectorAll('.matrix-table th').forEach(th => {
+                th.style.background = "rgba(40, 0, 70, 0.4)";
+            });
+
+            // Step 2: Corrupt precise localized terminology using random scrambling mechanics
+            scrambleSystemText(document.getElementById('alarm-title'), "VOIDWALKER BREACH PROTOCOL", 0.15);
+            scrambleSystemText(document.getElementById('lockdown-alert'), "\"THE ENTRANCE IS WIDE OPEN. LET'S LOOK AT THE DARK TOGETHER.\"", 0.2);
+
+            // Step 3: Manifest the hidden structural deep backtrace frequency link gateway
+            setTimeout(() => {
+                const link = document.getElementById('void-route-link');
+                link.classList.add('manifested');
+            }, 2500);
+        }
+
+        function scrambleSystemText(targetNode, alternateString, disruptionIntensity) {
+            if (!targetNode) return;
+            let finalScramble = "";
+            const voidGlitchSet = "☠⊗☲▰▱▲▼█░▒▓⚙☣⚚";
+
+            for (let i = 0; i < alternateString.length; i++) {
+                if (Math.random() < disruptionIntensity && alternateString[i] !== " ") {
+                    finalScramble += voidGlitchSet[Math.floor(Math.random() * voidGlitchSet.length)];
+                } else {
+                    finalScramble += alternateString[i];
+                }
+            }
+            targetNode.innerText = finalScramble;
+        }
+    </script>
+</body>
+</html>

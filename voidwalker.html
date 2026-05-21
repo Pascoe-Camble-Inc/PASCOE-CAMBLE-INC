@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⊗ P&C INC. - VOIDWALKER ARCHIVE ⊗</title>
+    <style>
+        /* Base Void CRT Architecture */
+        body {
+            background-color: #030005;
+            color: #d685ff; /* High-brightness void lavender */
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.4) 50%), linear-gradient(90deg, rgba(150, 0, 255, 0.03), rgba(0, 0, 0, 0), rgba(100, 0, 255, 0.03));
+            background-size: 100% 4px, 6px 100%;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .void-wrapper {
+            width: 100%;
+            max-width: 950px;
+            z-index: 10;
+        }
+
+        .terminal-frame {
+            border: 2px solid #6b00b3;
+            background: rgba(12, 3, 20, 0.96);
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(181, 0, 255, 0.15);
+            position: relative;
+        }
+
+        /* Top Tracking Menu */
+        .top-strip {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #6b00b3;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .void-pulse {
+            color: #b500ff;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(181, 0, 255, 0.6);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Information & Dimensional Parameters Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .metric-card {
+            border: 1px solid #440080;
+            background: rgba(22, 5, 40, 0.6);
+            padding: 15px;
+            font-size: 13px;
+            box-shadow: inset 0 0 10px rgba(181, 0, 255, 0.05);
+        }
+
+        .metric-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #f0d5ff;
+            border-bottom: 1px dashed #6b00b3;
+            padding-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .stat-line {
+            display: flex;
+            justify-content: space-between;
+            margin: 6px 0;
+        }
+
+        .value-anomaly { color: #ffaa00; font-weight: bold; }
+        .value-merged { color: #b500ff; font-weight: bold; text-shadow: 0 0 5px rgba(181, 0, 255, 0.5); }
+        .value-stable { color: #8aef8a; }
+
+        /* Sync Testing Panel */
+        .test-container {
+            border: 1px solid #6b00b3;
+            background: #06010a;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 15px rgba(181, 0, 255, 0.05);
+        }
+
+        .progress-bar-rail {
+            width: 100%;
+            height: 22px;
+            background: #140224;
+            border: 1px solid #6b00b3;
+            position: relative;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #6b00b3, #b500ff);
+            box-shadow: 0 0 8px #b500ff;
+            transition: width 0.1s linear;
+        }
+
+        .action-btn {
+            background: transparent;
+            color: #d685ff;
+            border: 1px solid #b500ff;
+            padding: 12px 20px;
+            font-family: inherit;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 15px;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            background: #b500ff;
+            color: #030005;
+            box-shadow: 0 0 15px rgba(181, 0, 255, 0.6);
+        }
+
+        /* Decrypted Extraction Logs Console */
+        .live-console {
+            background: #000000;
+            border: 1px solid #440080;
+            height: 220px;
+            padding: 15px;
+            font-size: 12px;
+            overflow-y: auto;
+            line-height: 1.6;
+            color: #c975ff;
+        }
+
+        .console-entry {
+            margin-bottom: 6px;
+            border-bottom: 1px solid rgba(107, 0, 179, 0.15);
+            padding-bottom: 4px;
+        }
+
+        ul {
+            margin: 5px 0;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 3px;
+        }
+
+        /* Special Effects */
+        .glitch-subtext {
+            font-size: 11px;
+            color: #6b00b3;
+            font-style: italic;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(181, 0, 255, 0.6); }
+            50% { opacity: 0.4; text-shadow: 0 0 2px rgba(181, 0, 255, 0.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <div class="void-wrapper">
+        <div class="terminal-frame">
+
+            <div class="top-strip">
+                <div>CLASSIFICATION: EXTRA-DIMENSIONAL LOGS</div>
+                <div>NODE: VOID_RESONANCE_MATRIX</div>
+                <div class="void-pulse">● VOIDWALKER_LINKAGE_ESTABLISHED</div>
+            </div>
+
+            <div class="metrics-grid">
+                
+                <div class="metric-card">
+                    <h3>[01] THE VOID: ENVIRONMENT PROFILE</h3>
+                    <div class="stat-line"><span>TOPOGRAPHY:</span><span style="color: #fff;">NON-LINEAR EXPANSE</span></div>
+                    <div class="stat-line"><span>ATMOSPHERIC PRESSURE:</span><span class="value-stable">CONSTANT // STATIC</span></div>
+                    <div class="stat-line"><span>CELLULAR DEGRADATION:</span><span class="value-merged">0.00% (TEMPORAL LIMBO)</span></div>
+                    <p class="glitch-subtext">Geometry aligns infinitely above initial entry coordinates.</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>[02] VOIDWALKER PARASITE MATRIX</h3>
+                    <div class="stat-line"><span>COGNITIVE THREAT TIER:</span><span style="color: #ff3333; font-weight: bold;">CRITICAL</span></div>
+                    <div class="stat-line"><span>SECONDARY TRANSMISSION:</span><span class="value-stable">MUTED RESISTANCE</span></div>
+                    <div class="stat-line"><span>HOST BIOMASS CAPACITY:</span><span class="value-merged">UNBOUNDED</span></div>
+                    <p class="glitch-subtext">Parasitic vectors target neural temporal structures directly.</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>[03] SPECIMEN_01A SYMBIOSIS</h3>
+                    <div class="stat-line"><span>LEFT EYE MUTATION:</span><span class="value-merged">INDESTRUCTIBLE VOID MESH</span></div>
+                    <div class="stat-line"><span>R.E.D. VIRUS INTERCEPT:</span><span class="value-anomaly">ABSORBED // COPIED</span></div>
+                    <div class="stat-line"><span>COGNITIVE ASSIMILATION:</span><span class="value-merged">100% INTEGRATED</span></div>
+                    <p class="glitch-subtext">Brain-deterioration immunity verified inside Lab 237.</p>
+                </div>
+
+            </div>
+
+            <div class="test-container">
+                <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                    <strong>[NEURAL BRIDGE SYNCHRONIZATION TEST]</strong>
+                    <span id="sync-status" style="color: #b500ff; font-weight: bold;">STATIONARY</span>
+                </div>
+                <div class="progress-bar-rail">
+                    <div class="progress-fill" id="sync-meter"></div>
+                </div>
+                <button class="action-btn" id="sync-trigger" onclick="initializeVoidSync()">INITIALIZE NEURAL BRIDGE ALIGNMENT</button>
+            </div>
+
+            <div class="live-console" id="log-display">
+                <div class="console-entry">[SYSTEM_READY]: Void Resonance Matrix online. Clearance credentials accepted.</div>
+                <div class="console-entry">[CORE_INFO]: Awaiting telemetry diagnostic hook. Force neural linkup test to populate extra-dimensional data registers...</div>
+            </div>
+
+            <div style="margin-top: 25px; text-align: center; font-size: 12px;">
+                <span style="color: #6b00b3;">COMMAND ROUTE:</span> 
+                <a href="voidwalker_audio_archive_1.html" style="color: #d685ff; text-decoration: underline; margin-left: 6px;">VOIDWALKER LOGS</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const voidLogSequence = [
+            { text: "[LINK]: Broadcasting query frequency 98.7 MHz deep structure sequence...", color: "#d685ff" },
+            { text: "[DATA]: Pulling sub-surface data points from lower elevator shaft nodes...", color: "#d685ff" },
+            { text: "[ABSORB]: Scanning Specimen 01a (Amelia Anderson) asymmetrical physical metrics...", color: "#b500ff" },
+            { text: "[MUTATION]: Left hemisphere structural changes verified. Organic components: 0%. Matter morphing spikes active.", color: "#b500ff" },
+            { text: "[ALERT]: R.E.D. Virus contamination detected in surrounding middle layers.", color: "#ffaa00" },
+            { text: "[IMMUNITY]: Sibling genetic template verified. Target demonstrated immune index to secondary infections.", color: "#8aef8a" },
+            { text: "[RECOVERED]: Log fragment: 'The expanse is absolute lightlessness. Illumination terminates at threshold.'", color: "#f0d5ff" },
+            { text: "[INTEGRATION]: Parasite cognitive profiles completely merged with host brainwave matrix.", color: "#b500ff" },
+            { text: "[WARNING]: Localized spatial tears forming inside Lab 237 bulkhead arrays. Temporal acceleration peaking.", color: "#ff3333" },
+            { text: "[SUCCESS]: Bridge integration index locked. Connection state: ACTIVE_HIGH_RISK.", color: "#8aef8a" }
+        ];
+
+        function initializeVoidSync() {
+            const btn = document.getElementById('sync-trigger');
+            const meter = document.getElementById('sync-meter');
+            const statusText = document.getElementById('sync-status');
+            const consoleWindow = document.getElementById('log-display');
+
+            btn.disabled = true;
+            let currentPct = 0;
+            let currentLogIndex = 0;
+
+            statusText.innerText = "ALIGNING RECEPTORS...";
+            statusText.style.color = "#ffaa00";
+
+            const syncIntervalRunner = setInterval(() => {
+                currentPct += 1;
+                meter.style.width = currentPct + '%';
+                statusText.innerText = `SYNCING COGNITIVE CHANNELS: ${currentPct}%`;
+
+                // Fire custom sequential log steps based on alignment percentages
+                if (currentPct % 10 === 0 && currentLogIndex < voidLogSequence.length) {
+                    const activePayload = voidLogSequence[currentLogIndex];
+                    const entryNode = document.createElement('div');
+                    entryNode.className = 'console-entry';
+                    entryNode.style.color = activePayload.color;
+                    
+                    // Thematic timestamp generation
+                    entryNode.innerHTML = `[VOID_TRC_0${currentLogIndex}]: ${activePayload.text}`;
+                    
+                    consoleWindow.appendChild(entryNode);
+                    consoleWindow.scrollTop = consoleWindow.scrollHeight; // Keep scrolling window to bottom view
+                    currentLogIndex++;
+                }
+
+                if (currentPct >= 100) {
+                    clearInterval(syncIntervalRunner);
+                    statusText.innerText = "BRIDGE LOCKED // HARMONY ACHIEVED";
+                    statusText.style.color = "#8aef8a";
+                }
+            }, 50); // Simulates full spatial decryption sequence run over 5 seconds
+        }
+    </script>
+</body>
+</html>

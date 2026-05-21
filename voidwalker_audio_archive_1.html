@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⊗ P&C INC. - RECOVERY AUDIO TERMINAL ⊗</title>
+    <style>
+        /* Deep Void Audio Architecture */
+        body {
+            background-color: #040107;
+            color: #d199ff;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.45) 50%), linear-gradient(90deg, rgba(160, 0, 255, 0.04), rgba(0, 0, 0, 0), rgba(110, 0, 255, 0.04));
+            background-size: 100% 4px, 5px 100%;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .archive-wrapper {
+            width: 100%;
+            max-width: 950px;
+            z-index: 10;
+        }
+
+        .terminal-frame {
+            border: 2px solid #551188;
+            background: rgba(14, 4, 25, 0.98);
+            padding: 30px;
+            box-shadow: 0 0 35px rgba(140, 0, 255, 0.2);
+            position: relative;
+        }
+
+        /* Signal Waveforms / Top Metadata */
+        .top-strip {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #551188;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .frequency-lock {
+            color: #bd59ff;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(189, 89, 255, 0.6);
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+
+        /* Layout Layout Setup */
+        .archive-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+        }
+
+        /* Left Side Sidebar Directory Links */
+        .log-directory {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .directory-header {
+            font-size: 11px;
+            color: #6d4294;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border-bottom: 1px solid #441166;
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .log-tab {
+            background: rgba(40, 10, 70, 0.2);
+            border: 1px solid #441166;
+            color: #a460d9;
+            padding: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .log-tab:hover {
+            background: rgba(100, 30, 160, 0.2);
+            border-color: #bd59ff;
+            color: #fff;
+        }
+
+        .log-tab.active-manifest {
+            background: rgba(140, 0, 255, 0.25);
+            border-color: #bd59ff;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(189, 89, 255, 0.2);
+        }
+
+        /* Right Side Audio Playback Console Monitor */
+        .playback-monitor {
+            border: 1px solid #551188;
+            background: #07020d;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .audio-deck {
+            background: #120524;
+            border: 1px solid #6b1cb3;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Audio Deck Progress Bar Component */
+        .progress-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #8952bd;
+        }
+
+        .audio-rail {
+            flex-grow: 1;
+            height: 8px;
+            background: #080212;
+            border: 1px solid #441166;
+            margin: 0 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audio-fill {
+            width: 0%;
+            height: 100%;
+            background: #bd59ff;
+            box-shadow: 0 0 8px #bd59ff;
+        }
+
+        .playback-btn {
+            background: transparent;
+            color: #bd59ff;
+            border: 1px solid #bd59ff;
+            font-family: inherit;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .playback-btn:hover {
+            background: #bd59ff;
+            color: #07020d;
+            box-shadow: 0 0 12px #bd59ff;
+        }
+
+        /* Live Transcription Screen Viewbox */
+        .transcript-screen {
+            background: #000;
+            border: 1px solid #3a0d5c;
+            height: 350px;
+            padding: 15px;
+            font-size: 13px;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+
+        .speaker-adriano { color: #caa2ff; font-weight: bold; }
+        .speaker-v88 { color: #e56eff; font-weight: bold; text-shadow: 0 0 4px rgba(229, 110, 255, 0.3); }
+        .speaker-broadcast { color: #ff33ff; font-weight: bold; text-shadow: 0 0 8px rgba(255, 51, 255, 0.6); animation: textGlitch 0.5s step-end infinite; }
+        .system-meta { color: #7f52ad; font-style: italic; }
+
+        /* Custom Critical Alert Line */
+        .critical-warning {
+            background: rgba(50, 0, 50, 0.6);
+            border: 1px dashed #ff33ff;
+            color: #ff33ff;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 12px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(189, 89, 255, 0.6); }
+            50% { opacity: 0.4; text-shadow: 0 0 2px rgba(189, 89, 255, 0.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="crt-overlay" aria-hidden="true"></div>
+
+    <div class="archive-wrapper">
+        <div class="terminal-frame">
+
+            <div class="top-strip">
+                <div>SECURITY LEVEL: 4 REQUIRED</div>
+                <div>COUPLING: RECOVERY_DATA_NODE_237</div>
+                <div class="frequency-lock">[MATRIX LOCKED: 114.9 MHz]</div>
+            </div>
+
+            <div class="archive-layout">
+                
+                <div class="log-directory">
+                    <div class="directory-header">RECOVERED SESSIONS</div>
+                    <button class="log-tab active-manifest" id="tab-0" onclick="mountLogTrack(0)">LOG 01: OPTICAL SHIFT</button>
+                    <button class="log-tab" id="tab-1" onclick="mountLogTrack(1)">LOG 02: SHARED IDEATION</button>
+                    <button class="log-tab" id="tab-2" onclick="mountLogTrack(2)">LOG 03: BROADCAST EVENT</button>
+                </div>
+
+                <div class="playback-monitor">
+                    
+                    <div class="audio-deck">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <strong id="deck-title" style="font-size:12px; color:#fff;">PLAYING: LOG 01</strong>
+                            <button class="playback-btn" id="deck-btn" onclick="triggerAudioPlayback()">INITIALIZE SIGNAL STREAM</button>
+                        </div>
+                        <div class="progress-container">
+                            <span id="timestamp-start">00:00</span>
+                            <div class="audio-rail">
+                                <div class="audio-fill" id="deck-meter"></div>
+                            </div>
+                            <span id="timestamp-end">01:45</span>
+                        </div>
+                    </div>
+
+                    <div class="transcript-screen" id="display-output">
+                        </div>
+
+                    <div class="critical-warning" id="compromise-alert">
+                        [SIGNAL SHEARED // EXTREME RADIATION SPARING DETECTED // RECOVERY COMPROMISED]
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div style="margin-top: 30px; text-align: center; font-size: 12px;">
+                <span style="color: #551188;">ROUTING VECTOR:</span> 
+                <a href="voidwalker_protocols.html" style="color: #bd59ff; text-decoration: underline; margin-left: 6px;">PROTOCOLS_VOIDWALKER</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Transcripts Structured Objects Matrix Payload Arrays
+        const logsDatabaseRegistry = [
+            {
+                title: "LOG 01: INITIAL SYMPTOMS & OPTICAL SHIFT",
+                meta: "Date: March 11, 2026 // Time: 14:22 // Participants: Dr. Adriano, Subject V-88",
+                duration: "01:45",
+                lines: [
+                    { type: "adriano", text: "Test sequence 01. Subject V-88 is secured within a high-density plexiglass isolation unit. Baseline diagnostics show severe neural degradation along the temporal lobe. Subject, can you look at the calibration grid on your left?" },
+                    { type: "v88", text: "(Breathing heavily, a wet rasp in the throat) The grid keeps shifting, Adriano. The squares aren't square. They’re sliding into the corners of the room." },
+                    { type: "adriano", text: "That is a spatial interpretation error common with late-stage Void exposure. Assistant, note that the subject's right iris has begun the purple pigmentation shift. The left remains standard brown, but the pupil is completely pinpoint. Subject, do you know where you are?" },
+                    { type: "v88", text: "I’m in the elevator shaft. I can hear the cables stretching. I can hear... someone standing right behind me in the dark. He’s about six-four. He doesn't have a jacket. He’s just... purple and black, Doctor. He’s got a very wide mouth." },
+                    { type: "adriano", text: "There is no one in the isolation cell with you, V-88. You are experiencing the baseline visual projection of the Voidwalker strain." },
+                    { type: "v88", text: "(A sudden, short chuckle that distorts the microphone) He says you're lying, Adriano. He says you have a private collection of handwritten logs under your mattress at the surface dorms. He’s reading page forty-two to me right now. Should I recite it?" },
+                    { type: "adriano", text: "(Silence for four seconds) Cut the audio link. Lower the blinds on the viewing deck. We are moving to a localized containment protocol immediately." }
+                ]
+            },
+            {
+                title: "LOG 02: STRUCTURAL ADAPTATION & SHARED IDEATION",
+                meta: "Date: March 19, 2026 // Time: 03:11 // Participants: Dr. Adriano, Subject V-88",
+                duration: "02:18",
+                lines: [
+                    { type: "adriano", text: "(Voice sounding fatigued) Test sequence 04. It is three in the morning. I am conducting this session solo from the primary terminal. The monitoring technicians have been reassigned due to complaints of shared night-terrors. Subject V-88, are you awake?" },
+                    { type: "v88", text: "(The voice is now noticeably deeper, layered with a faint, dual-pitched echo) We don’t sleep anymore, Adriano. The sand doesn’t tick down when the clock is broken. Why did you turn off the lights in the corridor?" },
+                    { type: "adriano", text: "The lights are functioning perfectly, V-88. Your optic nerves are failing to process standard illumination. According to the structural telemetry, your left arm has begun the \"Voided\" crystallization process. It is entirely matte black from the elbow down. Do you feel any pain?" },
+                    { type: "v88", text: "Pain is just an old line we drew in the soil. The indestructible part feels... heavy. But the purple side—the side he holds—that’s where the noise comes from. He wants to know why P&C Inc. keeps digging. You think you’re expanding into a new world, don’t you?" },
+                    { type: "adriano", text: "We are executing corporate directives for dimensional colonization." },
+                    { type: "v88", text: "(The subject stands up; the sound of heavy chains rattling against plexiglass) There’s nothing to colonize! It’s a doorway without a back porch! You’re just leaving the front entrance open, and everything that doesn't have a shape is sliding up the stairs. Your daughters are going to look just like me, Adriano. Charles Camble knows it. He likes the color black." },
+                    { type: "adriano", text: "Subject is demonstrating advanced manic association and predictive verbal outbursts. Increasing the sedative drip by fifteen milligrams." }
+                ]
+            },
+            {
+                title: "LOG 03: THE BROADCAST EVENT & CONTAINMENT COMPROMISE",
+                meta: "Date: April 02, 2026 // Time: 23:45 // Participants: Dr. Adriano, Subject V-88",
+                duration: "03:02",
+                lines: [
+                    { type: "adriano", text: "This is Dr. Adriano. I am... I am recording this from the emergency floor console. The terminal firewalls have suffered a systemic override. The subject hasn't spoken vocally in forty-eight hours, but the internal audio grid is registering continuous transmission on frequency 114.9." },
+                    { type: "broadcast", text: "(The audio is pristine, bypassing the cell's physical microphone completely, sounding as if it is inside the listener's headset) Look at the smile, Adriano. It doesn't move when the skin cracks." },
+                    { type: "adriano", text: "(Breathing erratically) Guard unit, do not enter Lab 728! The subject is functioning as an active biological broadcaster. The neuro-dampening headgear is failing to filter the cognitive feedback loop." },
+                    { type: "broadcast", text: "The R.E.D. virus is already in the water lines on the middle level, Doctor. It doesn't like my skin. It smells the Void and it swims away. It thinks I’m dead. It thinks we’re both dead. Why are you still holding the microphone? There’s no one left on the surface to download the tape." },
+                    { type: "adriano", text: "The Pascoe Omega teams are on route... they have the containment cells... they have the specialized filters..." },
+                    { type: "broadcast", text: "The Angel is already vibrating through the floorboards, Adriano. But his halo is cold. When the elevator shaft drops, the three-life system won't matter because the Void doesn't count down. It just holds you in the middle of the air forever. Open the plexiglass door. Let’s look at the dark together." },
+                    { type: "adriano", text: "(Sound of manual deadbolts sliding into place from the outside) They locked me in. The security matrix locked the viewing deck from the exterior. (Shouting at the glass) V-88! Turn off the transmission! Turn it off!" },
+                    { type: "broadcast", text: "(A massive wave of multi-tonal laughter floods the frequency, accompanied by a sharp, high-voltage pop as the console monitors shatter simultaneously) The cage is breaking, Doctor. Smile for the archive." }
+                ],
+                corruptAtEnd: true
+            }
+        ];
+
+        let activeLogIndex = 0;
+        let playbackIntervalRunner = null;
+
+        // Populate Default Initial Metadata View state
+        mountLogTrack(0);
+
+        function mountLogTrack(targetIndex) {
+            // Terminate any active running simulations instantly
+            clearInterval(playbackIntervalRunner);
+            
+            activeLogIndex = targetIndex;
+            const logManifest = logsDatabaseRegistry[activeLogIndex];
+
+            // Reconstruct tabs classes updates
+            for (let i = 0; i < 3; i++) {
+                document.getElementById(`tab-${i}`).className = (i === targetIndex) ? "log-tab active-manifest" : "log-tab";
+            }
+
+            // Sync Deck parameters
+            document.getElementById('deck-title').innerText = `READY: ${logManifest.title}`;
+            document.getElementById('deck-btn').innerText = "INITIALIZE SIGNAL STREAM";
+            document.getElementById('deck-btn').disabled = false;
+            document.getElementById('deck-meter').style.width = "0%";
+            document.getElementById('timestamp-start').innerText = "00:00";
+            document.getElementById('timestamp-end').innerText = logManifest.duration;
+            document.getElementById('compromise-alert').style.display = 'none';
+
+            // Print Clean Static Headers onto terminal monitor
+            const screen = document.getElementById('display-output');
+            screen.innerHTML = `
+                <div class="system-meta">[MOUNTING REFERENCE ARCHIVE: ARCH-V88-TRANSCRIPT]</div>
+                <div class="system-meta">[METADATA]: ${logManifest.meta}</div>
+                <div class="system-meta">--------------------------------------------------</div>
+                <div class="system-meta">[AWAITING TERMINAL LINK STABILIZATION... CLICK LINK ABOVE]</div>
+            `;
+        }
+
+        function triggerAudioPlayback() {
+            const btn = document.getElementById('deck-btn');
+            const meter = document.getElementById('deck-meter');
+            const screen = document.getElementById('display-output');
+            const targetPayload = logsDatabaseRegistry[activeLogIndex];
+
+            btn.disabled = true;
+            btn.innerText = "STREAMING AUDIO...";
+            screen.innerHTML = ""; // Wipe ready metrics placeholder texts
+
+            let timelinePercent = 0;
+            let speakerLineIndex = 0;
+
+            playbackIntervalRunner = setInterval(() => {
+                timelinePercent += 1;
+                meter.style.width = timelinePercent + '%';
+
+                // Synchronize time ticks indicators calculations
+                let estimatedSeconds = Math.floor((timelinePercent / 100) * 120);
+                let displayMin = String(Math.floor(estimatedSeconds / 60)).padStart(2, '0');
+                let displaySec = String(estimatedSeconds % 60).padStart(2, '0');
+                document.getElementById('timestamp-start').innerText = `${displayMin}:${displaySec}`;
+
+                // Calculate step parameters to reveal script segments cleanly over runtime duration
+                const triggerThreshold = (100 / targetPayload.lines.length) * speakerLineIndex;
+                
+                if (timelinePercent >= triggerThreshold && speakerLineIndex < targetPayload.lines.length) {
+                    const lineItem = targetPayload.lines[speakerLineIndex];
+                    const paraNode = document.createElement('p');
+                    paraNode.style.margin = "0 0 12px 0";
+
+                    if (lineItem.type === "adriano") {
+                        paraNode.innerHTML = `<span class="speaker-adriano">Dr. Adriano:</span> ${lineItem.text}`;
+                    } else if (lineItem.type === "v88") {
+                        paraNode.innerHTML = `<span class="speaker-v88">Subject V-88:</span> ${lineItem.text}`;
+                    } else if (lineItem.type === "broadcast") {
+                        paraNode.innerHTML = `<span class="speaker-broadcast">Subject V-88 (Broadcast Audio):</span> ${lineItem.text}`;
+                    }
+
+                    screen.appendChild(paraNode);
+                    screen.scrollTop = screen.scrollHeight; // Auto-scroll simulation monitor viewport
+                    speakerLineIndex++;
+                }
+
+                if (timelinePercent >= 100) {
+                    clearInterval(playbackIntervalRunner);
+                    btn.innerText = "STREAM COMPLETE";
+                    
+                    // Trigger extra glitch block warning assets if third track chosen
+                    if (targetPayload.corruptAtEnd) {
+                        document.getElementById('compromise-alert').style.display = 'block';
+                        screen.scrollTop = screen.scrollHeight;
+                    }
+                }
+            }, 60); // Runs simulated audio runtime tracks elegantly over a few seconds
+        }
+    </script>
+</body>
+</html>
